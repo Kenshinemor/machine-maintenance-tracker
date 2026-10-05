@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block title %}Profil Saya - Machine Maintenance Tracker{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- Header -->
+    <div class="mb-4">
+        <h4 class="fw-bold mb-1">
+            <i class="bi bi-person-circle me-2"></i>
+            Profil Saya
+        </h4>
+
+        <p class="text-muted mb-0">
+            Kelola informasi profil dan foto akun Anda.
+        </p>
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- ============================= -->
+        <!-- FOTO PROFIL -->
+        <!-- ============================= -->
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body text-center p-4">
+
+                    <h5 class="fw-semibold mb-4">
+                        Foto Profil
+                    </h5>
+
+
+                    <!-- Foto -->
+                    <div class="mb-4">
+
+                        {% if user.profile_photo %}
+
+                            <img
+                                src="{{ url_for(
+                                    'profile_photo',
+                                    filename=user.profile_photo.split('/')[-1]
+                                ) }}"
+                                alt="Foto Profil"
+                                class="rounded-circle shadow-sm"
+                                style="
+                                    width: 160px;
+                                    height: 160px;
+                                    object-fit: cover;
+                                "
+                            >
+
+                        {% else %}
+
+                            <div
+                                class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto shadow-sm"
+                                style="
+                                    width: 160px;
+                                    height: 160px;
+                                    font-size: 64px;
+                                    font-weight: 600;
+                                "
+                            >
+                                {{ user.full_name[0]|upper if user.full_name else 'U' }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Nama -->
+                    <h5 class="fw-bold mb-1">
+                        {{ user.full_name }}
+                    </h5>
+
+                    <!-- Role -->
+                    <span class="badge bg-primary mb-4">
+                        {{ user.role or 'Belum Ditentukan' }}
+                    </span>
+
+
+                    <!-- Upload -->
+                    <form
+                        action="{{ url_for('upload_profile_photo') }}"
+                        method="POST"
+                        enctype="multipart/form-data"
+                    >
+
+                        <div class="text-start mb-3">
+
+                            <label
+                                for="profile_photo"
+                                class="form-label fw-semibold"
+                            >
+                                Ganti Foto Profil
+                            </label>
+
+                            <input
+                                type="file"
+                                class="form-control"
+                                id="profile_photo"
+                                name="profile_photo"
+                                accept=".jpg,.jpeg,.png"
+                                required
+                            >
+
+                            <small class="text-muted">
+                                Format JPG, JPEG, atau PNG.
+                            </small>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100"
+                        >
+                            <i class="bi bi-upload me-1"></i>
+                            Upload Foto
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- INFORMASI USER -->
+        <!-- ============================= -->
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h5 class="fw-semibold mb-4">
+                        <i class="bi bi-person-vcard me-2"></i>
+                        Informasi Akun
+                    </h5>
+
+
+                    <!-- Nama Lengkap -->
+                    <div class="mb-4">
+
+                        <label class="form-label text-muted">
+                            Nama Lengkap
+                        </label>
+
+                        <div class="form-control bg-light">
+                            {{ user.full_name }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- Username -->
+                    <div class="mb-4">
+
+                        <label class="form-label text-muted">
+                            Username
+                        </label>
+
+                        <div class="form-control bg-light">
+                            {{ user.username }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="mb-4">
+
+                        <label class="form-label text-muted">
+                            Email
+                        </label>
+
+                        <div class="form-control bg-light">
+                            {{ user.email or '-' }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- Role -->
+                    <div class="mb-4">
+
+                        <label class="form-label text-muted">
+                            Role
+                        </label>
+
+                        <div class="form-control bg-light">
+                            {{ user.role or 'Belum Ditentukan' }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- User ID -->
+                    <div class="mb-0">
+
+                        <label class="form-label text-muted">
+                            User ID
+                        </label>
+
+                        <div class="form-control bg-light">
+                            #{{ user.id }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Informasi -->
+            <div class="alert alert-info border-0 shadow-sm mt-4">
+
+                <div class="d-flex">
+
+                    <i class="bi bi-info-circle-fill me-3 fs-5"></i>
+
+                    <div>
+
+                        <strong>Informasi</strong>
+
+                        <div class="small mt-1">
+                            Foto profil digunakan pada bagian profil akun
+                            dan tampilan pengguna di dalam sistem.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

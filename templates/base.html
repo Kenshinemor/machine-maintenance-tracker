@@ -1,0 +1,680 @@
+html
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        Machine Maintenance Tracker
+        {% endblock %}
+    </title>
+
+
+    <!-- ==========================================
+         BOOTSTRAP 5.3.3
+    =========================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- ==========================================
+         BOOTSTRAP ICONS
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+
+    <!-- ==========================================
+         PROJECT CSS
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     SIDEBAR
+================================================== -->
+
+<div class="sidebar">
+
+
+    <!-- ==================================================
+         SIDEBAR HEADER
+    =================================================== -->
+
+    <div class="sidebar-header">
+
+
+        <!-- LOGO -->
+
+        <div class="brand-icon">
+
+            <i class="bi bi-tools"></i>
+
+        </div>
+
+
+        <!-- BRAND TEXT -->
+
+        <div class="brand-text">
+
+            <div class="brand-title">
+
+                Maintenance
+
+            </div>
+
+            <div class="brand-subtitle">
+
+                Tracker
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ==================================================
+         SIDEBAR MENU
+    =================================================== -->
+
+    <div class="sidebar-menu">
+
+
+        <!-- ==========================================
+             GENERAL
+        =========================================== -->
+
+        <div class="menu-section-title">
+
+            GENERAL
+
+        </div>
+
+
+        <!-- DASHBOARD -->
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="sidebar-link {% if request.endpoint == 'dashboard' %}active{% endif %}"
+        >
+
+            <span class="sidebar-link-icon">
+
+                <i class="bi bi-grid-1x2-fill"></i>
+
+            </span>
+
+            <span class="sidebar-link-text">
+
+                Dashboard
+
+            </span>
+
+        </a>
+
+
+        <!-- DATA MESIN -->
+
+        <a
+            href="{{ url_for('machines') }}"
+            class="sidebar-link {% if request.endpoint in ['machines', 'add_machine', 'machine_detail'] %}active{% endif %}"
+        >
+
+            <span class="sidebar-link-icon">
+
+                <i class="bi bi-cpu-fill"></i>
+
+            </span>
+
+            <span class="sidebar-link-text">
+
+                Data Mesin
+
+            </span>
+
+        </a>
+
+
+        <!-- LAPORAN KERUSAKAN -->
+
+        <a
+            href="{{ url_for('damage_reports') }}"
+            class="sidebar-link {% if request.endpoint in [
+                'damage_reports',
+                'add_damage_report',
+                'damage_detail',
+                'approve_damage',
+                'reject_damage',
+                'assign_technician'
+            ] %}active{% endif %}"
+        >
+
+            <span class="sidebar-link-icon">
+
+                <i class="bi bi-exclamation-triangle-fill"></i>
+
+            </span>
+
+            <span class="sidebar-link-text">
+
+                Laporan Kerusakan
+
+            </span>
+
+        </a>
+
+
+        <!-- ==================================================
+             TEKNISI
+        =================================================== -->
+
+        {% if session.get("role") == "Teknisi" %}
+
+
+        <div class="menu-section-title">
+
+            TEKNISI
+
+        </div>
+
+
+        <!-- TUGAS PERBAIKAN -->
+
+        <a
+            href="{{ url_for('technician_tasks') }}"
+            class="sidebar-link {% if request.endpoint in [
+                'technician_tasks',
+                'technician_task_detail',
+                'add_repair_report'
+            ] %}active{% endif %}"
+        >
+
+            <span class="sidebar-link-icon">
+
+                <i class="bi bi-wrench-adjustable-circle-fill"></i>
+
+            </span>
+
+            <span class="sidebar-link-text">
+
+                Tugas Perbaikan
+
+            </span>
+
+        </a>
+
+
+        {% endif %}
+
+
+        <!-- ==================================================
+             VERIFIKASI PERBAIKAN
+        =================================================== -->
+
+        {% if session.get("role") in ["Kepala Teknisi", "Admin"] %}
+
+
+        <div class="menu-section-title">
+
+            VERIFIKASI
+
+        </div>
+
+
+        <!-- VERIFIKASI PERBAIKAN -->
+
+        <a
+            href="{{ url_for('repair_reports') }}"
+            class="sidebar-link {% if request.endpoint in [
+                'repair_reports',
+                'repair_report_detail',
+                'approve_repair',
+                'reject_repair'
+            ] %}active{% endif %}"
+        >
+
+            <span class="sidebar-link-icon">
+
+                <i class="bi bi-patch-check-fill"></i>
+
+            </span>
+
+            <span class="sidebar-link-text">
+
+                Verifikasi Perbaikan
+
+            </span>
+
+        </a>
+
+
+        {% endif %}
+
+
+
+        <!-- ==================================================
+             ADMIN
+        =================================================== -->
+
+        {% if session.get("role") == "Admin" %}
+
+
+        <div class="menu-section-title">
+
+            ADMINISTRASI
+
+        </div>
+
+
+        <!-- USER MANAGEMENT -->
+
+        <a
+            href="{{ url_for('admin') }}"
+            class="sidebar-link {% if request.endpoint == 'admin' %}active{% endif %}"
+        >
+
+            <span class="sidebar-link-icon">
+
+                <i class="bi bi-people-fill"></i>
+
+            </span>
+
+            <span class="sidebar-link-text">
+
+                User Management
+
+            </span>
+
+        </a>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- ==================================================
+         SIDEBAR BOTTOM
+    =================================================== -->
+
+    <div class="sidebar-bottom">
+
+        <!-- ==========================================
+             USER MINI PROFILE
+        =========================================== -->
+
+        <div class="sidebar-user">
+
+
+            <!-- PROFILE PHOTO -->
+
+            {% if current_user and current_user.profile_photo %}
+
+                <img
+                    src="{{ url_for(
+                        'profile_photo',
+                        filename=current_user.profile_photo.split('/')[-1]
+                    ) }}"
+                    alt="Foto Profil"
+                    class="sidebar-user-avatar"
+                >
+
+            {% else %}
+
+                <!-- DEFAULT AVATAR -->
+
+                <div class="sidebar-user-avatar sidebar-user-default">
+
+                    {{
+                        current_user.full_name[0]|upper
+                        if current_user and current_user.full_name
+                        else session.get("username", "U")[0]|upper
+                    }}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- USER INFORMATION -->
+
+            <div class="sidebar-user-info">
+
+
+                <div class="sidebar-user-name">
+
+                    {{
+                        current_user.full_name
+                        if current_user
+                        else session.get("username", "User")
+                    }}
+
+                </div>
+
+
+                <div class="sidebar-user-role">
+
+                    {{ session.get("role", "User") }}
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ==========================================
+             LOGOUT
+        =========================================== -->
+
+        <a
+            href="{{ url_for('logout') }}"
+            class="sidebar-link sidebar-logout"
+        >
+
+            <span class="sidebar-link-icon">
+
+                <i class="bi bi-box-arrow-right"></i>
+
+            </span>
+
+            <span class="sidebar-link-text">
+
+                Logout
+
+            </span>
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- ==================================================
+     MAIN CONTENT
+================================================== -->
+
+<div class="main-content">
+
+
+    <!-- ==================================================
+         TOPBAR
+    =================================================== -->
+
+    <div class="topbar d-flex justify-content-between align-items-center">
+
+
+        <!-- ==========================================
+             PAGE TITLE
+        =========================================== -->
+
+        <div>
+
+            <h5 class="mb-0">
+
+                {% block page_title %}
+
+                Dashboard
+
+                {% endblock %}
+
+            </h5>
+
+        </div>
+
+
+        <!-- ==========================================
+             USER PROFILE
+        =========================================== -->
+
+        <div class="dropdown">
+
+
+            <button
+                class="btn d-flex align-items-center border-0 bg-transparent"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+            >
+
+
+                <!-- ==========================================
+                     PROFILE PHOTO
+                =========================================== -->
+
+                {% if current_user and current_user.profile_photo %}
+
+                    <img
+                        src="{{ url_for(
+                            'profile_photo',
+                            filename=current_user.profile_photo.split('/')[-1]
+                        ) }}"
+                        alt="Foto Profil"
+                        width="42"
+                        height="42"
+                        class="rounded-circle me-2"
+                        style="
+                            object-fit: cover;
+                            border: 2px solid #0d6efd;
+                        "
+                    >
+
+                {% else %}
+
+                    <!-- DEFAULT AVATAR -->
+
+                    <div
+                        class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2"
+                        style="
+                            width: 42px;
+                            height: 42px;
+                            font-weight: 600;
+                            font-size: 18px;
+                        "
+                    >
+
+                        {{
+                            current_user.full_name[0]|upper
+                            if current_user and current_user.full_name
+                            else session.get("username", "U")[0]|upper
+                        }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- ==========================================
+                     USER NAME
+                =========================================== -->
+
+                <div class="text-start">
+
+
+                    <div class="fw-semibold">
+
+                        {{
+                            current_user.full_name
+                            if current_user
+                            else session.get("username", "User")
+                        }}
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="badge bg-primary">
+
+                            {{ session.get("role", "User") }}
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <i class="bi bi-chevron-down ms-2"></i>
+
+
+            </button>
+
+
+            <!-- ==========================================
+                 DROPDOWN
+            =========================================== -->
+
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+
+
+                <!-- PROFILE -->
+
+                <li>
+
+                    <a
+                        class="dropdown-item"
+                        href="{{ url_for('profile') }}"
+                    >
+
+                        <i class="bi bi-person-circle me-2"></i>
+
+                        Profil Saya
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <hr class="dropdown-divider">
+
+                </li>
+
+
+                <!-- LOGOUT -->
+
+                <li>
+
+                    <a
+                        class="dropdown-item text-danger"
+                        href="{{ url_for('logout') }}"
+                    >
+
+                        <i class="bi bi-box-arrow-right me-2"></i>
+
+                        Logout
+
+                    </a>
+
+                </li>
+
+
+            </ul>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ==================================================
+         FLASH MESSAGE
+    =================================================== -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div
+                    class="alert alert-{{ category }} alert-dismissible fade show"
+                    role="alert"
+                >
+
+                    {{ message }}
+
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"
+                    ></button>
+
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- ==================================================
+         PAGE CONTENT
+    =================================================== -->
+
+    {% block content %}
+
+    {% endblock %}
+
+
+</div>
+
+
+<!-- ==================================================
+     BOOTSTRAP JAVASCRIPT
+================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+{% block extra_js %}
+
+{% endblock %}
+
+
+</body>
+
+</html>
+

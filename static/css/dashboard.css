@@ -1,0 +1,1529 @@
+css
+/* =========================================================
+   MACHINE MAINTENANCE TRACKER
+   DASHBOARD CSS
+   ========================================================= */
+
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+body {
+    background-color: #f5f6fa;
+    color: #212529;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient( 180deg, #111827 0%, #172033 100%);
+    color: #ffffff;
+    z-index: 1000;
+    overflow: hidden;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   SIDEBAR HEADER
+   ========================================================= */
+
+.sidebar-header {
+    height: 82px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+/* =========================================================
+   BRAND ICON
+   ========================================================= */
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: linear-gradient( 135deg, #0d6efd, #4f8dfd);
+    color: #ffffff;
+    font-size: 20px;
+    box-shadow: 0 5px 15px rgba(13, 110, 253, 0.25);
+}
+
+
+/* =========================================================
+   BRAND TEXT
+   ========================================================= */
+
+.brand-text {
+    line-height: 1.1;
+}
+
+.brand-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.brand-subtitle {
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #7f8da1;
+}
+
+
+/* =========================================================
+   SIDEBAR MENU
+   ========================================================= */
+
+.sidebar-menu {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 14px 12px 20px;
+}
+
+
+/* =========================================================
+   SIDEBAR SCROLLBAR
+   ========================================================= */
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.20);
+}
+
+
+/* =========================================================
+   MENU SECTION TITLE
+   ========================================================= */
+
+.menu-section-title {
+    padding: 15px 12px 7px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+
+/* =========================================================
+   SIDEBAR LINK
+   ========================================================= */
+
+.sidebar-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    margin: 3px 0;
+    border-radius: 9px;
+    color: #9ca8b8;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+
+/* =========================================================
+   SIDEBAR ICON
+   ========================================================= */
+
+.sidebar-link-icon {
+    width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 17px;
+    color: #718096;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+
+/* =========================================================
+   SIDEBAR TEXT
+   ========================================================= */
+
+.sidebar-link-text {
+    margin-left: 5px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   SIDEBAR HOVER
+   ========================================================= */
+
+.sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    transform: translateX(2px);
+}
+
+.sidebar-link:hover .sidebar-link-icon {
+    color: #60a5fa;
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   ACTIVE SIDEBAR MENU
+   ========================================================= */
+
+.sidebar-link.active {
+    background: linear-gradient( 90deg, rgba(13, 110, 253, 0.22), rgba(13, 110, 253, 0.07));
+    color: #ffffff;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   ACTIVE INDICATOR
+   ========================================================= */
+
+.sidebar-link.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    bottom: 9px;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: #3b82f6;
+}
+
+
+/* =========================================================
+   ACTIVE ICON
+   ========================================================= */
+
+.sidebar-link.active .sidebar-link-icon {
+    color: #60a5fa;
+}
+
+
+/* =========================================================
+   SIDEBAR BOTTOM
+   ========================================================= */
+
+.sidebar-bottom {
+    flex-shrink: 0;
+    padding: 10px 12px 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(8, 15, 28, 0.35);
+}
+
+
+/* =========================================================
+   SIDEBAR USER
+   ========================================================= */
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.045);
+}
+
+
+/* =========================================================
+   SIDEBAR USER AVATAR
+   ========================================================= */
+
+.sidebar-user-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+
+/* =========================================================
+   DEFAULT AVATAR
+   ========================================================= */
+
+.sidebar-user-default {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0d6efd;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   SIDEBAR USER INFO
+   ========================================================= */
+
+.sidebar-user-info {
+    min-width: 0;
+}
+
+.sidebar-user-name {
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-user-role {
+    margin-top: 2px;
+    color: #7f8da1;
+    font-size: 10.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+.sidebar-logout {
+    color: #9ca8b8;
+}
+
+.sidebar-logout:hover {
+    background: rgba(220, 53, 69, 0.10);
+    color: #ff6b7a;
+}
+
+.sidebar-logout:hover .sidebar-link-icon {
+    color: #ff6b7a;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.main-content {
+    min-height: 100vh;
+    margin-left: 260px;
+    padding: 30px;
+    background-color: #f5f6fa;
+}
+
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+
+.topbar {
+    background-color: #ffffff;
+    padding: 15px 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+
+/* =========================================================
+   STATISTICS CARD
+   ========================================================= */
+
+.stat-card {
+    border: none;
+    border-radius: 12px;
+}
+
+.stat-number {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   DASHBOARD WELCOME
+   ========================================================= */
+
+.dashboard-welcome {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 24px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.welcome-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #0d6efd;
+    margin-bottom: 6px;
+}
+
+.dashboard-role {
+    text-align: right;
+}
+
+
+/* =========================================================
+   DASHBOARD STAT CARD
+   ========================================================= */
+
+.dashboard-stat-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   STAT ICON
+   ========================================================= */
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-right: 16px;
+}
+
+.stat-icon-primary {
+    background: #e7f1ff;
+    color: #0d6efd;
+}
+
+.stat-icon-success {
+    background: #e8f7ee;
+    color: #198754;
+}
+
+.stat-icon-danger {
+    background: #fdebec;
+    color: #dc3545;
+}
+
+.stat-icon-warning {
+    background: #fff4d6;
+    color: #f59f00;
+}
+
+
+/* =========================================================
+   STAT CONTENT
+   ========================================================= */
+
+.stat-content {
+    min-width: 0;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.stat-description {
+    font-size: 12px;
+    color: #9aa0a6;
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   DASHBOARD CARD
+   ========================================================= */
+
+.dashboard-card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.dashboard-card-header {
+    padding: 20px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.dashboard-card-header h5 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.dashboard-total-badge {
+    background: #f1f3f5;
+    color: #495057;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.action-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff3cd;
+    color: #856404;
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   STATUS LIST
+   ========================================================= */
+
+.dashboard-status-list {
+    padding: 10px 22px 16px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.status-item:last-child {
+    border-bottom: none;
+}
+
+.status-info {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.status-item strong {
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   ACTION SUMMARY
+   ========================================================= */
+
+.action-summary {
+    padding: 12px 18px 18px;
+}
+
+.action-summary-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 4px;
+    text-decoration: none;
+    color: #212529;
+    border-bottom: 1px solid #f1f3f5;
+    transition: 0.2s;
+}
+
+.action-summary-item:last-child {
+    border-bottom: none;
+}
+
+.action-summary-item:hover {
+    padding-left: 8px;
+}
+
+.action-summary-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-summary-icon.warning {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.action-summary-icon.primary {
+    background: #e7f1ff;
+    color: #0d6efd;
+}
+
+.action-summary-icon.info {
+    background: #cff4fc;
+    color: #087990;
+}
+
+.action-summary-item strong {
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   DASHBOARD TABLE
+   ========================================================= */
+
+.dashboard-table {
+    font-size: 14px;
+}
+
+.dashboard-table thead th {
+    background: #f8f9fa;
+    color: #6c757d;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 600;
+    padding: 13px 16px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.dashboard-table tbody td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.dashboard-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-number {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f3f5;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #6c757d;
+}
+
+
+/* =========================================================
+   EMPTY DASHBOARD
+   ========================================================= */
+
+.empty-dashboard {
+    padding: 15px;
+}
+
+.empty-icon {
+    width: 50px;
+    height: 50px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e8f7ee;
+    color: #198754;
+    font-size: 22px;
+}
+
+
+/* =========================================================
+   MACHINE DETAIL CARD
+   ========================================================= */
+
+.machine-card,
+.repair-current-card {
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+
+/* =========================================================
+   MACHINE CARD BODY
+   ========================================================= */
+
+.machine-card .card-body,
+.repair-current-card .card-body {
+    padding: 16px !important;
+}
+
+
+/* =========================================================
+   MACHINE / REPAIR ICON
+   ========================================================= */
+
+.machine-icon,
+.repair-icon,
+.history-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   MACHINE DETAIL TITLE
+   ========================================================= */
+
+.machine-card h5,
+.repair-current-card h5 {
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   MACHINE INFO BOX
+   ========================================================= */
+
+.machine-info-box,
+.repair-info-box {
+    padding: 11px 14px;
+    border-radius: 9px;
+}
+
+.machine-info-box small,
+.repair-info-box small,
+.machine-description small,
+.repair-description-box small {
+    font-size: 13px;
+}
+
+.machine-info-box .fw-bold,
+.machine-info-box .fw-semibold,
+.repair-info-box .fw-bold {
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   MACHINE DESCRIPTION
+   ========================================================= */
+
+.machine-description {
+    padding: 12px 15px;
+    border-radius: 9px;
+}
+
+.machine-description p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   REPAIR DESCRIPTION
+   ========================================================= */
+
+.repair-description-box {
+    padding: 12px 15px;
+    border-radius: 9px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   REPAIR CURRENT CARD
+   ========================================================= */
+
+.repair-current-card {
+    border-left: 4px solid #ffc107;
+}
+
+
+/* =========================================================
+   MACHINE CARD ROW
+   ========================================================= */
+
+.machine-card .row,
+.repair-current-card .row {
+    --bs-gutter-y: 0.75rem;
+}
+
+
+/* =========================================================
+   STATUS PILL
+   ========================================================= */
+
+.status-pill {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   HISTORY HEADER
+   ========================================================= */
+
+.history-header {
+    padding: 14px 18px;
+}
+
+
+/* =========================================================
+   MACHINE TABLE
+   ========================================================= */
+
+.machine-card table thead th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    font-size: 13px;
+}
+
+.machine-card table tbody td {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   MACHINE / REPAIR BADGE
+   ========================================================= */
+
+.machine-card .badge,
+.repair-current-card .badge {
+    font-size: 13px;
+    padding: 6px 11px;
+}
+
+
+/* =========================================================
+   USER MANAGEMENT HEADER
+   ========================================================= */
+
+.user-management-header {
+    margin-bottom: 22px;
+}
+
+
+/* =========================================================
+   USER STAT CARD
+   ========================================================= */
+
+.user-stat-card {
+    height: 100%;
+    min-height: 92px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px;
+    background: #ffffff;
+    border-radius: 13px;
+    border: 1px solid #edf0f3;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    transition: 0.2s ease;
+}
+
+.user-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.07);
+}
+
+
+/* =========================================================
+   USER STAT ICON
+   ========================================================= */
+
+.user-stat-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+.user-stat-icon.total {
+    background: #e9f2ff;
+}
+
+.user-stat-icon.pending {
+    background: #fff3cd;
+}
+
+.user-stat-icon.approved {
+    background: #e8f7ee;
+}
+
+.user-stat-icon.rejected {
+    background: #fdeaea;
+}
+
+.user-stat-icon.inactive {
+    background: #eef0f2;
+}
+
+
+/* =========================================================
+   USER STAT TEXT
+   ========================================================= */
+
+.user-stat-label {
+    color: #6c757d;
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+.user-stat-number {
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+
+/* =========================================================
+   USER MANAGEMENT CARD
+   ========================================================= */
+
+.user-management-card {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #edf0f3;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   USER CARD HEADER
+   ========================================================= */
+
+.user-card-header {
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+
+/* =========================================================
+   USER SEARCH
+   ========================================================= */
+
+.user-search {
+    position: relative;
+    width: 330px;
+    flex-shrink: 0;
+}
+
+.user-search input {
+    width: 100%;
+    height: 40px;
+    padding: 0 14px 0 39px;
+    border: 1px solid #dee2e6;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.user-search input:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.08);
+}
+
+.user-search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    z-index: 2;
+}
+
+
+/* =========================================================
+   USER MANAGEMENT TABLE
+   ========================================================= */
+
+.user-management-table {
+    width: 100%;
+}
+
+.user-management-table thead th {
+    padding: 13px 12px;
+    background: #f8f9fb;
+    color: #6c757d;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-bottom: 1px solid #e9ecef;
+    white-space: nowrap;
+}
+
+.user-management-table tbody td {
+    padding: 14px 12px;
+    border-color: #f0f1f3;
+    font-size: 14px;
+}
+
+.user-management-table tbody tr {
+    transition: 0.15s ease;
+}
+
+.user-management-table tbody tr:hover {
+    background: #fafcff;
+}
+
+
+/* =========================================================
+   USER PROFILE
+   ========================================================= */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 210px;
+}
+
+
+/* =========================================================
+   USER AVATAR
+   ========================================================= */
+
+.user-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e9f2ff;
+    color: #0d6efd;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   USER PROFILE INFO
+   ========================================================= */
+
+.user-profile-info {
+    min-width: 0;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #212529;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-username {
+    margin-top: 2px;
+    color: #8a9198;
+    font-size: 12px;
+}
+
+.user-email {
+    color: #59636e;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   WORK ID
+   ========================================================= */
+
+.user-work-id {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    background: #f1f5f9;
+    color: #475569;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: monospace;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   USER ROLE
+   ========================================================= */
+
+.user-role {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.role-admin {
+    background: #e9f2ff;
+    color: #0d6efd;
+}
+
+.role-spv {
+    background: #f0eaff;
+    color: #6f42c1;
+}
+
+.role-kepala-teknisi {
+    background: #e8f7ee;
+    color: #198754;
+}
+
+.role-teknisi {
+    background: #fff3cd;
+    color: #997404;
+}
+
+.role-operator {
+    background: #e8f4fb;
+    color: #087990;
+}
+
+.role-kepala-departemen {
+    background: #fce8f3;
+    color: #b02a70;
+}
+
+.role-empty {
+    background: #f1f3f5;
+    color: #6c757d;
+}
+
+
+/* =========================================================
+   USER STATUS
+   ========================================================= */
+
+.user-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pending {
+    color: #997404;
+}
+
+.status-approved {
+    color: #198754;
+}
+
+.status-rejected {
+    color: #dc3545;
+}
+
+.status-inactive {
+    color: #6c757d;
+}
+
+.status-other {
+    color: #495057;
+}
+
+
+/* =========================================================
+   USER ACTION
+   ========================================================= */
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    min-width: 300px;
+}
+
+.user-action-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.user-role-select {
+    min-width: 150px;
+    height: 34px;
+    font-size: 13px;
+    border-radius: 7px;
+}
+
+.user-action-btn {
+    height: 34px;
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.user-action-btn.approve {
+    background: #198754;
+    color: #ffffff;
+    border: none;
+}
+
+.user-action-btn.approve:hover {
+    background: #157347;
+}
+
+.user-action-btn.reject {
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.user-action-btn.save {
+    background: #0d6efd;
+    color: #ffffff;
+    border: none;
+}
+
+.user-action-btn.deactivate {
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.user-action-btn.activate {
+    background: #198754;
+    color: #ffffff;
+    border: none;
+}
+
+
+/* =========================================================
+   EMPTY USER STATE
+   ========================================================= */
+
+.user-empty-state {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.user-empty-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #f1f3f5;
+    font-size: 28px;
+}
+
+
+/* =========================================================
+   EDIT USER
+   ========================================================= */
+
+.edit-user-wrapper {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.edit-user-card {
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #edf0f3;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   EDIT USER HEADER
+   ========================================================= */
+
+.edit-user-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #edf0f3;
+    background: #fafbfc;
+}
+
+
+/* =========================================================
+   EDIT USER AVATAR
+   ========================================================= */
+
+.edit-user-avatar {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e9f2ff;
+    color: #0d6efd;
+    font-size: 19px;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+.edit-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   EDIT USER BODY
+   ========================================================= */
+
+.edit-user-card-body {
+    padding: 24px;
+}
+
+.edit-user-card-body .form-control,
+.edit-user-card-body .form-select {
+    min-height: 42px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.edit-user-card-body .form-control:focus,
+.edit-user-card-body .form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.08);
+}
+
+
+/* =========================================================
+   EDIT USER FOOTER
+   ========================================================= */
+
+.edit-user-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #edf0f3;
+    background: #fafbfc;
+}
+
+
+/* =========================================================
+   GENERAL BUTTON IMPROVEMENT
+   ========================================================= */
+
+.btn {
+    border-radius: 8px;
+}
+
+.btn-primary {
+    box-shadow: 0 2px 5px rgba(13, 110, 253, 0.12);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 4px 10px rgba(13, 110, 253, 0.18);
+}
+
+
+/* =========================================================
+   DROPDOWN
+   ========================================================= */
+
+.dropdown-menu {
+    border: 1px solid #edf0f3;
+    border-radius: 10px;
+    padding: 7px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+}
+
+.dropdown-item {
+    border-radius: 7px;
+    padding: 8px 11px;
+    font-size: 14px;
+}
+
+.dropdown-item:hover {
+    background-color: #f5f7fa;
+}
+
+
+/* =========================================================
+   ALERT
+   ========================================================= */
+
+.alert {
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .user-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .user-search {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 230px;
+    }
+    .main-content {
+        margin-left: 230px;
+        padding: 20px;
+    }
+    .dashboard-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .dashboard-role {
+        text-align: left;
+    }
+    .dashboard-stat-card {
+        min-height: 130px;
+    }
+    .user-stat-card {
+        min-height: 80px;
+    }
+    .user-management-table {
+        min-width: 950px;
+    }
+    .topbar {
+        padding: 13px 18px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 576px) {
+    .sidebar {
+        width: 210px;
+    }
+    .main-content {
+        margin-left: 210px;
+        padding: 15px;
+    }
+    .sidebar-header {
+        padding: 0 14px;
+    }
+    .brand-title {
+        font-size: 14px;
+    }
+    .sidebar-link {
+        font-size: 12.5px;
+    }
+    .sidebar-link-icon {
+        width: 30px;
+        font-size: 16px;
+    }
+    .dashboard-welcome {
+        padding: 18px;
+    }
+    .dashboard-stat-card {
+        padding: 17px;
+    }
+    .stat-value {
+        font-size: 25px;
+    }
+    .topbar {
+        padding: 12px 15px;
+    }
+}

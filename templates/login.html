@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Login - Machine Maintenance Tracker
+    </title>
+
+
+    <!-- ==========================================
+         BOOTSTRAP
+    =========================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- ==========================================
+         BOOTSTRAP ICONS
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+
+    <!-- ==========================================
+         CUSTOM CSS
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='css/style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     BACKGROUND DECORATION
+========================================== -->
+
+<div class="background-decoration">
+
+    <div class="floating-circle circle-1"></div>
+
+    <div class="floating-circle circle-2"></div>
+
+    <div class="floating-circle circle-3"></div>
+
+</div>
+
+
+<!-- ==========================================
+     LOGIN CONTAINER
+========================================== -->
+
+<div class="login-container">
+
+
+    <!-- ==========================================
+         LOGIN CARD
+    =========================================== -->
+
+    <div class="login-card">
+
+
+        <!-- ==========================================
+             HEADER
+        =========================================== -->
+
+        <div class="text-center login-header">
+
+
+            <!-- ICON -->
+
+            <div class="login-icon-wrapper">
+
+                <div class="login-icon">
+
+                    <i class="bi bi-tools"></i>
+
+                </div>
+
+            </div>
+
+
+            <!-- TITLE -->
+
+            <h2 class="login-title">
+
+                Machine Maintenance Tracker
+
+            </h2>
+
+
+            <p class="login-subtitle">
+
+                Sistem Manajemen Pemeliharaan Mesin
+
+            </p>
+
+
+            <p class="text-muted login-description">
+
+                Silakan login untuk melanjutkan
+
+            </p>
+
+
+        </div>
+
+
+        <!-- ==========================================
+             FLASH MESSAGE
+        =========================================== -->
+
+        {% with messages = get_flashed_messages(
+            with_categories=true
+        ) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div
+                        class="alert alert-{{ category }} alert-dismissible fade show login-alert"
+                        role="alert"
+                    >
+
+                        <i class="bi bi-info-circle me-2"></i>
+
+                        {{ message }}
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                        ></button>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- ==========================================
+             LOGIN FORM
+        =========================================== -->
+
+        <form
+            method="POST"
+            id="loginForm"
+        >
+
+
+            <!-- ======================================
+                 USERNAME
+            ======================================= -->
+
+            <div class="mb-3 form-field">
+
+                <label
+                    for="username"
+                    class="form-label"
+                >
+
+                    <i class="bi bi-person me-1"></i>
+
+                    Username
+
+                </label>
+
+
+                <div class="input-group custom-input-group">
+
+
+                    <span class="input-group-text">
+
+                        <i class="bi bi-person"></i>
+
+                    </span>
+
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        class="form-control"
+                        placeholder="Masukkan username"
+                        autocomplete="username"
+                        required
+                    >
+
+
+                </div>
+
+
+                <div
+                    class="input-feedback"
+                    id="usernameFeedback"
+                ></div>
+
+            </div>
+
+
+            <!-- ======================================
+                 PASSWORD
+            ======================================= -->
+
+            <div class="mb-2 form-field">
+
+                <label
+                    for="password"
+                    class="form-label"
+                >
+
+                    <i class="bi bi-lock me-1"></i>
+
+                    Password
+
+                </label>
+
+
+                <div class="input-group custom-input-group">
+
+
+                    <span class="input-group-text">
+
+                        <i class="bi bi-lock"></i>
+
+                    </span>
+
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+
+                    <!-- SHOW PASSWORD -->
+
+                    <button
+                        type="button"
+                        class="btn password-toggle"
+                        id="passwordToggle"
+                        title="Tampilkan password"
+                    >
+
+                        <i
+                            class="bi bi-eye"
+                            id="passwordIcon"
+                        ></i>
+
+                    </button>
+
+
+                </div>
+
+
+                <div
+                    class="input-feedback"
+                    id="passwordFeedback"
+                ></div>
+
+            </div>
+
+
+            <!-- ======================================
+                 FORGOT PASSWORD
+            ======================================= -->
+
+            <div class="text-end mb-4">
+
+                <a
+                    href="{{ url_for('forgot_password') }}"
+                    class="forgot-password"
+                >
+
+                    <i class="bi bi-question-circle me-1"></i>
+
+                    Lupa Password?
+
+                </a>
+
+            </div>
+
+
+            <!-- ======================================
+                 LOGIN BUTTON
+            ======================================= -->
+
+            <button
+                type="submit"
+                class="btn login-button w-100"
+                id="loginButton"
+            >
+
+                <span id="loginButtonContent">
+
+                    <i class="bi bi-box-arrow-in-right me-2"></i>
+
+                    Login
+
+                </span>
+
+
+                <span
+                    id="loginLoading"
+                    class="d-none"
+                >
+
+                    <span
+                        class="spinner-border spinner-border-sm me-2"
+                        role="status"
+                    ></span>
+
+                    Memproses...
+
+                </span>
+
+            </button>
+
+
+        </form>
+
+
+        <!-- ==========================================
+             REGISTER SECTION
+        =========================================== -->
+
+        <div class="register-section">
+
+
+            <div class="divider">
+
+                <span>
+                    atau
+                </span>
+
+            </div>
+
+
+            <p class="text-muted text-center mb-2">
+
+                Belum memiliki akun?
+
+            </p>
+
+
+            <a
+                href="{{ url_for('register') }}"
+                class="btn register-button w-100"
+            >
+
+                <i class="bi bi-person-plus me-2"></i>
+
+                Daftar sebagai Pengguna Baru
+
+            </a>
+
+
+        </div>
+
+
+        <!-- ==========================================
+             FOOTER
+        =========================================== -->
+
+        <div class="login-footer">
+
+            <div class="footer-icon">
+
+                <i class="bi bi-shield-check"></i>
+
+            </div>
+
+            <small>
+                Machine Maintenance Tracker
+            </small>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+<script>
+
+
+/* ==========================================
+   ELEMENT
+========================================== */
+
+const loginForm =
+    document.getElementById("loginForm");
+
+const usernameInput =
+    document.getElementById("username");
+
+const passwordInput =
+    document.getElementById("password");
+
+const passwordToggle =
+    document.getElementById("passwordToggle");
+
+const passwordIcon =
+    document.getElementById("passwordIcon");
+
+const loginButton =
+    document.getElementById("loginButton");
+
+const loginButtonContent =
+    document.getElementById("loginButtonContent");
+
+const loginLoading =
+    document.getElementById("loginLoading");
+
+const usernameFeedback =
+    document.getElementById("usernameFeedback");
+
+const passwordFeedback =
+    document.getElementById("passwordFeedback");
+
+
+/* ==========================================
+   SHOW / HIDE PASSWORD
+========================================== */
+
+passwordToggle.addEventListener(
+    "click",
+    function () {
+
+        if (
+            passwordInput.type === "password"
+        ) {
+
+            passwordInput.type = "text";
+
+            passwordIcon.classList.remove(
+                "bi-eye"
+            );
+
+            passwordIcon.classList.add(
+                "bi-eye-slash"
+            );
+
+            passwordToggle.setAttribute(
+                "title",
+                "Sembunyikan password"
+            );
+
+        } else {
+
+            passwordInput.type = "password";
+
+            passwordIcon.classList.remove(
+                "bi-eye-slash"
+            );
+
+            passwordIcon.classList.add(
+                "bi-eye"
+            );
+
+            passwordToggle.setAttribute(
+                "title",
+                "Tampilkan password"
+            );
+
+        }
+
+    }
+);
+
+
+/* ==========================================
+   USERNAME FOCUS
+========================================== */
+
+usernameInput.addEventListener(
+    "input",
+    function () {
+
+        const value =
+            usernameInput.value.trim();
+
+
+        if (value.length === 0) {
+
+            usernameInput.classList.remove(
+                "input-valid"
+            );
+
+            usernameInput.classList.remove(
+                "input-invalid"
+            );
+
+            usernameFeedback.textContent = "";
+
+            return;
+
+        }
+
+
+        if (value.length < 3) {
+
+            usernameInput.classList.add(
+                "input-invalid"
+            );
+
+            usernameInput.classList.remove(
+                "input-valid"
+            );
+
+            usernameFeedback.textContent =
+                "Username minimal 3 karakter.";
+
+        } else {
+
+            usernameInput.classList.remove(
+                "input-invalid"
+            );
+
+            usernameInput.classList.add(
+                "input-valid"
+            );
+
+            usernameFeedback.textContent = "";
+
+        }
+
+    }
+);
+
+
+/* ==========================================
+   PASSWORD VALIDATION
+========================================== */
+
+passwordInput.addEventListener(
+    "input",
+    function () {
+
+        const value =
+            passwordInput.value;
+
+
+        if (value.length === 0) {
+
+            passwordInput.classList.remove(
+                "input-valid"
+            );
+
+            passwordInput.classList.remove(
+                "input-invalid"
+            );
+
+            passwordFeedback.textContent = "";
+
+            return;
+
+        }
+
+
+        if (value.length < 6) {
+
+            passwordInput.classList.add(
+                "input-invalid"
+            );
+
+            passwordInput.classList.remove(
+                "input-valid"
+            );
+
+            passwordFeedback.textContent =
+                "Password minimal 6 karakter.";
+
+        } else {
+
+            passwordInput.classList.remove(
+                "input-invalid"
+            );
+
+            passwordInput.classList.add(
+                "input-valid"
+            );
+
+            passwordFeedback.textContent = "";
+
+        }
+
+    }
+);
+
+
+/* ==========================================
+   LOGIN SUBMIT
+========================================== */
+
+loginForm.addEventListener(
+    "submit",
+    function (event) {
+
+        const username =
+            usernameInput.value.trim();
+
+        const password =
+            passwordInput.value;
+
+
+        let valid = true;
+
+
+        /* USERNAME */
+
+        if (username.length < 3) {
+
+            usernameInput.classList.add(
+                "input-invalid"
+            );
+
+            usernameFeedback.textContent =
+                "Username minimal 3 karakter.";
+
+            valid = false;
+
+        }
+
+
+        /* PASSWORD */
+
+        if (password.length < 6) {
+
+            passwordInput.classList.add(
+                "input-invalid"
+            );
+
+            passwordFeedback.textContent =
+                "Password minimal 6 karakter.";
+
+            valid = false;
+
+        }
+
+
+        /* STOP */
+
+        if (!valid) {
+
+            event.preventDefault();
+
+            return;
+
+        }
+
+
+        /* LOADING */
+
+        loginButton.disabled = true;
+
+        loginButtonContent.classList.add(
+            "d-none"
+        );
+
+        loginLoading.classList.remove(
+            "d-none"
+        );
+
+    }
+);
+
+
+/* ==========================================
+   ENTER KEY
+========================================== */
+
+passwordInput.addEventListener(
+    "keydown",
+    function (event) {
+
+        if (event.key === "Enter") {
+
+            loginForm.requestSubmit();
+
+        }
+
+    }
+);
+
+
+/* ==========================================
+   INPUT ANIMATION
+========================================== */
+
+const inputs =
+    document.querySelectorAll(
+        ".form-control"
+    );
+
+
+inputs.forEach(
+    function (input) {
+
+        input.addEventListener(
+            "focus",
+            function () {
+
+                this.parentElement.classList.add(
+                    "input-focused"
+                );
+
+            }
+        );
+
+
+        input.addEventListener(
+            "blur",
+            function () {
+
+                this.parentElement.classList.remove(
+                    "input-focused"
+                );
+
+            }
+        );
+
+    }
+);
+
+</script>
+
+
+<!-- ==========================================
+     BOOTSTRAP JAVASCRIPT
+========================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+</body>
+
+</html>

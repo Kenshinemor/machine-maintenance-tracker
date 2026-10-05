@@ -1,0 +1,501 @@
+{% extends "base.html" %}
+
+{% block title %}
+Laporan Kerusakan - Machine Maintenance Tracker
+{% endblock %}
+
+{% block page_title %}
+Laporan Kerusakan
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2>
+            Laporan Kerusakan
+        </h2>
+
+        <p class="text-muted mb-0">
+            Daftar laporan kerusakan mesin.
+        </p>
+
+    </div>
+
+
+    {% if session["role"] in ["Operator", "Admin"] %}
+
+    <a
+        href="{{ url_for('add_damage_report') }}"
+        class="btn btn-primary"
+    >
+        + Buat Laporan
+    </a>
+
+    {% endif %}
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- FILTER -->
+<!-- ================================================= -->
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <form
+            method="GET"
+            action="{{ url_for('damage_reports') }}"
+        >
+
+            <div class="row g-3 align-items-end">
+
+
+                <!-- SEARCH -->
+
+                <div class="col-md-4">
+
+                    <label class="form-label fw-semibold">
+                        🔍 Cari Laporan
+                    </label>
+
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Kode mesin, nama mesin, pelapor, kerusakan..."
+                        value="{{ search }}"
+                    >
+
+                </div>
+
+
+                <!-- TINGKAT KERUSAKAN -->
+
+                <div class="col-md-2">
+
+                    <label class="form-label fw-semibold">
+                        ⚠️ Tingkat
+                    </label>
+
+                    <select
+                        name="severity"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            Semua Tingkat
+                        </option>
+
+                        <option
+                            value="Ringan"
+                            {% if severity == "Ringan" %}selected{% endif %}
+                        >
+                            Ringan
+                        </option>
+
+                        <option
+                            value="Sedang"
+                            {% if severity == "Sedang" %}selected{% endif %}
+                        >
+                            Sedang
+                        </option>
+
+                        <option
+                            value="Berat"
+                            {% if severity == "Berat" %}selected{% endif %}
+                        >
+                            Berat
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <div class="col-md-3">
+
+                    <label class="form-label fw-semibold">
+                        📌 Status
+                    </label>
+
+                    <select
+                        name="status"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            Semua Status
+                        </option>
+
+                        <option
+                            value="Menunggu Verifikasi"
+                            {% if status == "Menunggu Verifikasi" %}selected{% endif %}
+                        >
+                            Menunggu Verifikasi
+                        </option>
+
+                        <option
+                            value="Disetujui"
+                            {% if status == "Disetujui" %}selected{% endif %}
+                        >
+                            Disetujui
+                        </option>
+
+                        <option
+                            value="Ditolak"
+                            {% if status == "Ditolak" %}selected{% endif %}
+                        >
+                            Ditolak
+                        </option>
+
+                        <option
+                            value="Dalam Perbaikan"
+                            {% if status == "Dalam Perbaikan" %}selected{% endif %}
+                        >
+                            Dalam Perbaikan
+                        </option>
+
+                        <option
+                            value="Menunggu Approval Penyelesaian"
+                            {% if status == "Menunggu Approval Penyelesaian" %}selected{% endif %}
+                        >
+                            Menunggu Approval Penyelesaian
+                        </option>
+
+                        <option
+                            value="Selesai"
+                            {% if status == "Selesai" %}selected{% endif %}
+                        >
+                            Selesai
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TANGGAL -->
+
+                <div class="col-md-2">
+
+                    <label class="form-label fw-semibold">
+                        📅 Tanggal
+                    </label>
+
+                    <input
+                        type="date"
+                        name="date"
+                        class="form-control"
+                        value="{{ date }}"
+                    >
+
+                </div>
+
+
+                <!-- TOMBOL -->
+
+                <div class="col-md-1">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100"
+                        title="Cari"
+                    >
+                        🔍
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESET -->
+
+            {% if search or severity or status or date %}
+
+            <div class="mt-3">
+
+                <a
+                    href="{{ url_for('damage_reports') }}"
+                    class="btn btn-outline-secondary btn-sm"
+                >
+                    ↻ Reset Filter
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- HASIL FILTER -->
+<!-- ================================================= -->
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+
+        <!-- JUMLAH DATA -->
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <div>
+
+                <strong>
+                    Daftar Laporan
+                </strong>
+
+                <span class="badge bg-secondary ms-2">
+                    {{ reports|length }} laporan
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- TABLE -->
+        <!-- ================================================= -->
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>No</th>
+
+                        <th>Mesin</th>
+
+                        <th>Pelapor</th>
+
+                        <th>Jenis Kerusakan</th>
+
+                        <th>Tingkat</th>
+
+                        <th>Status</th>
+
+                        <th>Tanggal</th>
+
+                        <th>Aksi</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% if reports %}
+
+                        {% for report in reports %}
+
+                        <tr>
+
+
+                            <!-- NO -->
+
+                            <td>
+                                {{ loop.index }}
+                            </td>
+
+
+                            <!-- MESIN -->
+
+                            <td>
+
+                                <strong>
+                                    {{ report.machine_code }}
+                                </strong>
+
+                                <br>
+
+                                <small class="text-muted">
+                                    {{ report.machine_name }}
+                                </small>
+
+                            </td>
+
+
+                            <!-- PELAPOR -->
+
+                            <td>
+                                {{ report.reporter_name }}
+                            </td>
+
+
+                            <!-- JENIS KERUSAKAN -->
+
+                            <td>
+                                {{ report.damage_type }}
+                            </td>
+
+
+                            <!-- TINGKAT -->
+
+                            <td>
+
+                                {% if report.severity == "Ringan" %}
+
+                                    <span class="badge bg-success">
+                                        🟢 Ringan
+                                    </span>
+
+                                {% elif report.severity == "Sedang" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        🟡 Sedang
+                                    </span>
+
+                                {% elif report.severity == "Berat" %}
+
+                                    <span class="badge bg-danger">
+                                        🔴 Berat
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+                                {% if report.status == "Menunggu Approval Penyelesaian" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Menunggu Approval Penyelesaian
+                                    </span>
+
+                                {% elif report.status == "Disetujui" %}
+
+                                    <span class="badge bg-primary">
+                                        Disetujui
+                                    </span>
+
+                                {% elif report.status == "Ditolak" %}
+
+                                    <span class="badge bg-danger">
+                                        Ditolak
+                                    </span>
+
+                                {% elif report.status == "Dalam Perbaikan" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Dalam Perbaikan
+                                    </span>
+
+                                {% elif report.status == "Menunggu Approval Penyelesaian" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Menunggu Approval Penyelesaian
+                                    </span>
+
+                                {% elif report.status == "Selesai" %}
+
+                                    <span class="badge bg-success">
+                                        Selesai
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-secondary">
+                                        {{ report.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- TANGGAL -->
+
+                            <td>
+
+                                {{ report.reported_at.strftime(
+                                    '%d-%m-%Y %H:%M'
+                                ) if report.reported_at else "-" }}
+
+                            </td>
+
+
+                            <!-- AKSI -->
+
+                            <td>
+
+                                <a
+                                    href="{{ url_for(
+                                        'damage_report_detail',
+                                        report_id=report.id
+                                    ) }}"
+                                    class="btn btn-sm btn-outline-primary"
+                                >
+                                    Detail
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+
+                    {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="8"
+                                class="text-center text-muted py-5"
+                            >
+
+                                <div class="mb-2 fs-3">
+                                    🔍
+                                </div>
+
+                                <strong>
+                                    Tidak ada laporan ditemukan.
+                                </strong>
+
+                                <div class="small mt-1">
+                                    Coba ubah kata pencarian atau filter.
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="mb-5"></div>
+
+{% endblock %}

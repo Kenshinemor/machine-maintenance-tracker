@@ -1,0 +1,460 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit User - Machine Maintenance Tracker
+{% endblock %}
+
+{% block page_title %}
+Edit User
+{% endblock %}
+
+{% block content %}
+
+<div class="edit-user-wrapper">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="mb-1 fw-bold">
+                Edit User
+            </h2>
+
+            <p class="text-muted mb-0">
+                Ubah informasi, foto profil, dan hak akses pengguna.
+            </p>
+        </div>
+
+        <a
+            href="{{ url_for('admin') }}"
+            class="btn btn-outline-secondary"
+        >
+            ← Kembali
+        </a>
+
+    </div>
+
+
+    <!-- CARD -->
+    <div class="edit-user-card">
+
+        <!-- USER HEADER -->
+        <div class="edit-user-card-header">
+
+
+            <div>
+                <div class="mt-1">
+                    {% if user.status == "approved" %}
+                        <span class="badge bg-success">
+                            Aktif
+                        </span>
+                    {% elif user.status == "inactive" %}
+                        <span class="badge bg-secondary">
+                            Nonaktif
+                        </span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">
+                            Pending
+                        </span>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM -->
+        <form
+            method="POST"
+            action="{{ url_for('edit_user', user_id=user.id) }}"
+            enctype="multipart/form-data"
+        >
+
+            <div class="edit-user-card-body">
+
+
+                <!-- FOTO PROFIL -->
+                <div class="mb-4">
+
+                    <label
+                        for="profile_photo"
+                        class="form-label fw-semibold"
+                    >
+                        Foto Profil
+                    </label>
+
+
+                    <div class="row align-items-center g-3">
+
+                        <!-- PREVIEW FOTO -->
+                        <div class="col-auto">
+
+                            {% if user.profile_photo %}
+
+                                <img
+                                    src="{{ url_for(
+                                        'profile_photo',
+                                        filename=user.profile_photo.split('/')[-1]
+                                    ) }}"
+                                    alt="Foto Profil"
+                                    id="profilePreview"
+                                    class="rounded-circle shadow-sm"
+                                    style="
+                                        width: 100px;
+                                        height: 100px;
+                                        object-fit: cover;
+                                    "
+                                >
+
+                            {% else %}
+
+                                <div
+                                    id="profilePreviewDefault"
+                                    class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center shadow-sm"
+                                    style="
+                                        width: 100px;
+                                        height: 100px;
+                                        font-size: 40px;
+                                        font-weight: 600;
+                                    "
+                                >
+                                    {% if user.full_name %}
+                                        {{ user.full_name[0]|upper }}
+                                    {% else %}
+                                        U
+                                    {% endif %}
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- INPUT FOTO -->
+                        <div class="col">
+
+                            <input
+                                type="file"
+                                id="profile_photo"
+                                name="profile_photo"
+                                class="form-control"
+                                accept=".jpg,.jpeg,.png"
+                            >
+
+                            <small class="text-muted d-block mt-2">
+                                Pilih foto baru jika ingin mengganti foto profil.
+                            </small>
+
+                            <small class="text-muted">
+                                Format yang diperbolehkan: JPG, JPEG, PNG.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NAMA LENGKAP -->
+                <div class="mb-3">
+
+                    <label
+                        for="full_name"
+                        class="form-label fw-semibold"
+                    >
+                        Nama Lengkap
+                    </label>
+
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        class="form-control"
+                        value="{{ user.full_name or '' }}"
+                        placeholder="Masukkan nama lengkap"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- USERNAME -->
+                <div class="mb-3">
+
+                    <label
+                        for="username"
+                        class="form-label fw-semibold"
+                    >
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        class="form-control"
+                        value="{{ user.username }}"
+                        disabled
+                    >
+
+                    <small class="text-muted">
+                        Username tidak dapat diubah.
+                    </small>
+
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="mb-3">
+
+                    <label
+                        for="email"
+                        class="form-label fw-semibold"
+                    >
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        value="{{ user.email or '' }}"
+                        placeholder="Masukkan alamat email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ROLE & STATUS -->
+                <div class="row g-3">
+
+
+                    <!-- ROLE -->
+                    <div class="col-md-6">
+
+                        <label
+                            for="role"
+                            class="form-label fw-semibold"
+                        >
+                            Role
+                        </label>
+
+                        <select
+                            id="role"
+                            name="role"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="Admin"
+                                {% if user.role == "Admin" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Admin
+                            </option>
+
+                            <option value="SPV"
+                                {% if user.role == "SPV" %}
+                                    selected
+                                {% endif %}
+                            >
+                                SPV
+                            </option>
+
+                            <option value="Kepala Teknisi"
+                                {% if user.role == "Kepala Teknisi" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Kepala Teknisi
+                            </option>
+
+                            <option value="Teknisi"
+                                {% if user.role == "Teknisi" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Teknisi
+                            </option>
+
+                            <option value="Operator"
+                                {% if user.role == "Operator" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Operator
+                            </option>
+
+                            <option value="Kepala Departemen"
+                                {% if user.role == "Kepala Departemen" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Kepala Departemen
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+                    <div class="col-md-6">
+
+                        <label
+                            for="status"
+                            class="form-label fw-semibold"
+                        >
+                            Status Akun
+                        </label>
+
+                        <select
+                            id="status"
+                            name="status"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="approved"
+                                {% if user.status == "approved" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Diaktifkan
+                            </option>
+
+                            <option value="inactive"
+                                {% if user.status == "inactive" %}
+                                    selected
+                                {% endif %}
+                            >
+                                Dinonaktifkan
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <div class="edit-user-card-footer">
+
+                <a
+                    href="{{ url_for('admin') }}"
+                    class="btn btn-outline-secondary"
+                >
+                    Batal
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary px-4"
+                    onclick="return confirm(
+                        'Apakah kamu yakin ingin menyimpan perubahan user ini?'
+                    )"
+                >
+                    ✓ Simpan Perubahan
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     PREVIEW FOTO SEBELUM UPLOAD
+     ========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const photoInput = document.getElementById("profile_photo");
+
+    if (!photoInput) {
+        return;
+    }
+
+    photoInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (!file) {
+            return;
+        }
+
+        if (!file.type.startsWith("image/")) {
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+
+            let preview =
+                document.getElementById("profilePreview");
+
+            const defaultPreview =
+                document.getElementById(
+                    "profilePreviewDefault"
+                );
+
+
+            if (defaultPreview) {
+
+                defaultPreview.remove();
+
+            }
+
+
+            if (!preview) {
+
+                preview = document.createElement("img");
+
+                preview.id = "profilePreview";
+
+                preview.className =
+                    "rounded-circle shadow-sm";
+
+                preview.style.width = "100px";
+                preview.style.height = "100px";
+                preview.style.objectFit = "cover";
+
+                const container =
+                    photoInput
+                    .closest(".row")
+                    .querySelector(".col-auto");
+
+                container.innerHTML = "";
+
+                container.appendChild(preview);
+
+            }
+
+
+            preview.src = event.target.result;
+
+        };
+
+
+        reader.readAsDataURL(file);
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

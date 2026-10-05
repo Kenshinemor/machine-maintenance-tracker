@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}
+Data Mesin - Machine Maintenance Tracker
+{% endblock %}
+
+{% block page_title %}
+Data Mesin
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2>Data Mesin</h2>
+        <p class="text-muted mb-0">
+            Daftar seluruh mesin yang terdaftar dalam sistem.
+        </p>
+    </div>
+
+    {% if session["role"] in ["Admin", "Kepala Teknisi"] %}
+
+    <a
+        href="{{ url_for('add_machine') }}"
+        class="btn btn-primary"
+    >
+        + Tambah Mesin
+    </a>
+
+    {% endif %}
+
+</div>
+
+
+<!-- FLASH MESSAGE -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        {% for category, message in messages %}
+
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}
+
+
+<!-- DATA MESIN -->
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>No</th>
+                        <th>Kode Mesin</th>
+                        <th>Nama Mesin</th>
+                        <th>Departemen</th>
+                        <th>Lokasi</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% if machines %}
+
+                        {% for machine in machines %}
+
+                        <tr>
+
+                            <td>
+                                {{ loop.index }}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ machine.machine_code }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ machine.machine_name }}
+                            </td>
+
+                            <td>
+                                {{ machine.department }}
+                            </td>
+
+                            <td>
+                                {{ machine.location or "-" }}
+                            </td>
+
+                            <td>
+
+                                {% if machine.status == "Normal" %}
+
+                                    <span class="badge bg-success">
+                                        Normal
+                                    </span>
+
+                                {% elif machine.status == "Rusak" %}
+
+                                    <span class="badge bg-danger">
+                                        Rusak
+                                    </span>
+
+                                {% elif machine.status == "Maintenance" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Perbaikan
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a
+                                    href="{{ url_for(
+                                        'machine_detail',
+                                        machine_id=machine.id
+                                    ) }}"
+                                    class="btn btn-sm btn-outline-primary"
+                                >
+                                    Detail
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="7"
+                                class="text-center text-muted py-5"
+                            >
+
+                                Belum ada data mesin.
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,880 @@
+{% extends "base.html" %}
+
+{% block title %}
+User Management - Machine Maintenance Tracker
+{% endblock %}
+
+{% block page_title %}
+User Management
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- ==========================================
+         HEADER
+         ========================================== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h4 class="fw-bold mb-1">
+                <i class="bi bi-people-fill me-2"></i>
+                User Management
+            </h4>
+
+            <p class="text-muted mb-0">
+                Kelola pengguna, role, status, dan foto profil.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         STATISTICS
+         ========================================== -->
+
+    <div class="row g-3 mb-4">
+
+        <!-- TOTAL USER -->
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Total Pengguna
+                            </p>
+
+                            <h3 class="fw-bold mb-0">
+                                {{ users|length }}
+                            </h3>
+
+                        </div>
+
+                        <div
+                            class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center"
+                            style="width:50px;height:50px;"
+                        >
+                            <i class="bi bi-people fs-4"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PENDING -->
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Menunggu Persetujuan
+                            </p>
+
+                            <h3 class="fw-bold mb-0 text-warning">
+                                {{ users|selectattr("status", "equalto", "pending")|list|length }}
+                            </h3>
+
+                        </div>
+
+                        <div
+                            class="rounded-circle bg-warning bg-opacity-10 text-warning d-flex align-items-center justify-content-center"
+                            style="width:50px;height:50px;"
+                        >
+                            <i class="bi bi-hourglass-split fs-4"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTIVE -->
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                User Aktif
+                            </p>
+
+                            <h3 class="fw-bold mb-0 text-success">
+                                {{ users|selectattr("status", "equalto", "approved")|list|length }}
+                            </h3>
+
+                        </div>
+
+                        <div
+                            class="rounded-circle bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center"
+                            style="width:50px;height:50px;"
+                        >
+                            <i class="bi bi-person-check fs-4"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- INACTIVE -->
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Pengguna Nonaktif
+                            </p>
+
+                            <h3 class="fw-bold mb-0 text-secondary">
+                                {{ users|selectattr("status", "equalto", "inactive")|list|length }}
+                            </h3>
+
+                        </div>
+
+                        <div
+                            class="rounded-circle bg-secondary bg-opacity-10 text-secondary d-flex align-items-center justify-content-center"
+                            style="width:50px;height:50px;"
+                        >
+                            <i class="bi bi-person-x fs-4"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         USER TABLE CARD
+         ========================================== -->
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+
+            <!-- SEARCH -->
+            <div class="row mb-4">
+
+                <div class="col-md-5">
+
+                    <div class="input-group">
+
+                        <span class="input-group-text bg-white">
+                            <i class="bi bi-search"></i>
+                        </span>
+
+                        <input
+                            type="text"
+                            id="userSearch"
+                            class="form-control"
+                            placeholder="Cari nama, username, email, atau Work ID..."
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="table-responsive">
+
+                <table
+                    class="table table-hover align-middle"
+                    id="userTable"
+                >
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th style="width:60px;">
+                                #
+                            </th>
+
+                            <th>
+                                Pengguna
+                            </th>
+                            <th>
+                                Work ID
+                            </th>
+                            <th>
+                                Email
+                            </th>
+
+                            <th>
+                                Role
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th
+                                class="text-center"
+                                style="width:180px;"
+                            >
+                                Aksi
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for user in users %}
+
+                        <tr class="user-row">
+
+                            <!-- NOMOR -->
+                            <td>
+                                {{ loop.index }}
+                            </td>
+
+
+                            <!-- PENGGUNA -->
+                            <td>
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <!-- FOTO -->
+                                    {% if user.profile_photo %}
+
+                                        <img
+                                            src="{{ url_for(
+                                                'profile_photo',
+                                                filename=user.profile_photo.split('/')[-1]
+                                            ) }}"
+                                            alt="Foto Profil"
+                                            class="rounded-circle"
+                                            style="
+                                                width:48px;
+                                                height:48px;
+                                                object-fit:cover;
+                                                flex-shrink:0;
+                                            "
+                                        >
+
+                                    {% else %}
+
+                                        <div
+                                            class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                                            style="
+                                                width:48px;
+                                                height:48px;
+                                                font-size:18px;
+                                                font-weight:600;
+                                                flex-shrink:0;
+                                            "
+                                        >
+                                            {% if user.full_name %}
+                                                {{ user.full_name[0]|upper }}
+                                            {% else %}
+                                                U
+                                            {% endif %}
+                                        </div>
+
+                                    {% endif %}
+
+
+                                    <!-- NAMA -->
+                                    <div>
+
+                                        <div class="fw-semibold user-name">
+                                            {{ user.full_name or 'User' }}
+                                        </div>
+
+                                        <div class="small text-muted user-username">
+                                            @{{ user.username }}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <!-- WORK ID -->
+                            <td>
+
+                                <span class="user-work-id">
+                                    {{ user.work_id or '-' }}
+                                </span>
+
+                            </td>
+
+                            <!-- EMAIL -->
+                            <td class="user-email">
+                                {{ user.email or '-' }}
+                            </td>
+
+
+                            <!-- ROLE -->
+                            <td>
+
+                                {% if user.role == "Admin" %}
+
+                                    <span class="badge bg-danger">
+                                        Admin
+                                    </span>
+
+                                {% elif user.role == "SPV" %}
+
+                                    <span class="badge bg-primary">
+                                        SPV
+                                    </span>
+
+                                {% elif user.role == "Kepala Teknisi" %}
+
+                                    <span class="badge bg-info text-dark">
+                                        Kepala Teknisi
+                                    </span>
+
+                                {% elif user.role == "Teknisi" %}
+
+                                    <span class="badge bg-success">
+                                        Teknisi
+                                    </span>
+
+                                {% elif user.role == "Operator" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Operator
+                                    </span>
+
+                                {% elif user.role == "Kepala Departemen" %}
+
+                                    <span class="badge bg-dark">
+                                        Kepala Departemen
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-secondary">
+                                        Belum Ditentukan
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- STATUS -->
+                            <td>
+
+                                {% if user.status == "pending" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="bi bi-clock me-1"></i>
+                                        Tertunda
+                                    </span>
+
+                                {% elif user.status == "approved" %}
+
+                                    <span class="badge bg-success">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Aktif
+                                    </span>
+
+                                {% elif user.status == "inactive" %}
+
+                                    <span class="badge bg-secondary">
+                                        <i class="bi bi-person-x me-1"></i>
+                                        Nonaktif
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-secondary">
+                                        {{ user.status or '-' }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- AKSI -->
+                            <td>
+
+                                <div class="d-flex justify-content-center gap-2">
+
+
+                                    <!-- ==================================
+                                         PENDING
+                                         ================================== -->
+
+                                    {% if user.status == "pending" %}
+
+                                        <!-- ACC -->
+                                        <button
+                                            type="button"
+                                            class="btn btn-success btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#approveModal{{ user.id }}"
+                                        >
+
+                                            <i class="bi bi-check-circle me-1"></i>
+
+                                            TERIMA
+
+                                        </button>
+
+
+                                        <!-- REJECT -->
+                                        <form
+                                            method="POST"
+                                            action="{{ url_for(
+                                                'reject_user',
+                                                user_id=user.id
+                                            ) }}"
+                                            onsubmit="return confirm(
+                                                'Apakah kamu yakin ingin menolak pengguna ini?'
+                                            );"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-outline-danger btn-sm"
+                                            >
+
+                                                <i class="bi bi-x-circle me-1"></i>
+
+                                                Tolak
+
+                                            </button>
+
+                                        </form>
+
+
+                                    <!-- ==================================
+                                         APPROVED / INACTIVE
+                                         ================================== -->
+
+                                    {% else %}
+
+                                        <!-- EDIT -->
+                                        <a
+                                            href="{{ url_for(
+                                                'edit_user',
+                                                user_id=user.id
+                                            ) }}"
+                                            class="btn btn-outline-primary btn-sm"
+                                        >
+
+                                            <i class="bi bi-pencil-square me-1"></i>
+
+                                            Edit
+
+                                        </a>
+
+
+                                        <!-- HAPUS -->
+                                        <form
+                                            method="POST"
+                                            action="{{ url_for(
+                                                'delete_user',
+                                                user_id=user.id
+                                            ) }}"
+                                            onsubmit="return confirm(
+                                                'Apakah kamu yakin ingin menghapus pengguna {{ user.full_name }}? Data pengguna akan dihapus secara permanen.'
+                                            );"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-outline-danger btn-sm"
+                                            >
+
+                                                <i class="bi bi-trash me-1"></i>
+
+                                                Hapus
+
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="7"
+                                class="text-center py-5"
+                            >
+
+                                <div class="text-muted">
+
+                                    <i
+                                        class="bi bi-people fs-1 d-block mb-3"
+                                    ></i>
+
+                                    Belum ada data pengguna.
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     Persetujuan MODALS
+     DILETAKKAN DI LUAR TABLE
+     ========================================== -->
+
+{% for user in users %}
+
+    {% if user.status == "pending" %}
+
+    <div
+        class="modal fade"
+        id="approveModal{{ user.id }}"
+        tabindex="-1"
+        aria-labelledby="approveModalLabel{{ user.id }}"
+        aria-hidden="true"
+    >
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+
+                <!-- MODAL HEADER -->
+                <div class="modal-header">
+
+                    <h5
+                        class="modal-title fw-bold"
+                        id="approveModalLabel{{ user.id }}"
+                    >
+                        <i class="bi bi-person-check me-2 text-success"></i>
+                        Persetujuan User
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+
+                </div>
+
+
+                <!-- MODAL BODY -->
+                <div class="modal-body">
+
+
+                    <!-- USER INFO -->
+                    <div class="d-flex align-items-center mb-4">
+
+                        {% if user.profile_photo %}
+
+                            <img
+                                src="{{ url_for(
+                                    'profile_photo',
+                                    filename=user.profile_photo.split('/')[-1]
+                                ) }}"
+                                alt="Foto Profil"
+                                class="rounded-circle me-3"
+                                style="
+                                    width:60px;
+                                    height:60px;
+                                    object-fit:cover;
+                                "
+                            >
+
+                        {% else %}
+
+                            <div
+                                class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+                                style="
+                                    width:60px;
+                                    height:60px;
+                                    font-size:24px;
+                                    font-weight:600;
+                                "
+                            >
+                                {% if user.full_name %}
+                                    {{ user.full_name[0]|upper }}
+                                {% else %}
+                                    U
+                                {% endif %}
+                            </div>
+
+                        {% endif %}
+
+
+                        <div>
+
+                            <div class="fw-bold">
+                                {{ user.full_name or 'User' }}
+                            </div>
+
+                            <div class="text-muted small">
+                                @{{ user.username }}
+                            </div>
+
+                            <div class="text-muted small">
+                                {{ user.email or '-' }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INFO -->
+                    <div class="alert alert-info">
+
+                        <i class="bi bi-info-circle me-2"></i>
+
+                        Pilih role untuk pengguna ini sebelum melakukan
+                        persetujuan.
+
+                    </div>
+
+
+                    <!-- FORM -->
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'approve_user',
+                            user_id=user.id
+                        ) }}"
+                    >
+
+                        <!-- ROLE -->
+                        <div class="mb-3">
+
+                            <label
+                                for="role{{ user.id }}"
+                                class="form-label fw-semibold"
+                            >
+                                Role User
+                            </label>
+
+                            <select
+                                name="role"
+                                id="role{{ user.id }}"
+                                class="form-select"
+                                required
+                            >
+
+                                <option
+                                    value=""
+                                    selected
+                                    disabled
+                                >
+                                    -- Pilih Role --
+                                </option>
+
+                                <option value="Admin">
+                                    Admin
+                                </option>
+
+                                <option value="SPV">
+                                    SPV
+                                </option>
+
+                                <option value="Kepala Teknisi">
+                                    Kepala Teknisi
+                                </option>
+
+                                <option value="Teknisi">
+                                    Teknisi
+                                </option>
+
+                                <option value="Operator">
+                                    Operator
+                                </option>
+
+                                <option value="Kepala Departemen">
+                                    Kepala Departemen
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- BUTTON -->
+                        <div class="d-flex justify-content-end gap-2">
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal"
+                            >
+                                Batal
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="btn btn-success"
+                            >
+
+                                <i class="bi bi-check-circle me-1"></i>
+
+                                Terima
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+{% endfor %}
+
+
+<!-- ==========================================
+     SEARCH SCRIPT
+     ========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput =
+        document.getElementById("userSearch");
+
+    const rows =
+        document.querySelectorAll(".user-row");
+
+
+    if (!searchInput) {
+        return;
+    }
+
+
+    searchInput.addEventListener("input", function () {
+
+        const keyword =
+            this.value.toLowerCase().trim();
+
+
+        rows.forEach(function (row) {
+
+            const name =
+                row.querySelector(".user-name")
+                    ?.textContent
+                    .toLowerCase() || "";
+
+
+            const username =
+                row.querySelector(".user-username")
+                    ?.textContent
+                    .toLowerCase() || "";
+
+
+            const email =
+                row.querySelector(".user-email")
+                    ?.textContent
+                    .toLowerCase() || "";
+
+
+            const workId =
+                row.querySelector(".user-work-id")
+                    ?.textContent
+                    .toLowerCase() || "";
+
+
+            const match =
+                name.includes(keyword) ||
+                username.includes(keyword) ||
+                email.includes(keyword) ||
+                workId.includes(keyword);
+
+
+            row.style.display =
+                match ? "" : "none";
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

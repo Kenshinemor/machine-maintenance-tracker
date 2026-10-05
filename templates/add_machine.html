@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}
+Tambah Mesin - Machine Maintenance Tracker
+{% endblock %}
+
+{% block page_title %}
+Tambah Mesin
+{% endblock %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="mb-4">
+                    Tambah Data Mesin
+                </h4>
+
+                <form method="POST">
+
+                    <!-- KODE MESIN -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Kode Mesin
+                        </label>
+
+                        <input
+                            type="text"
+                            name="machine_code"
+                            class="form-control"
+                            placeholder="Contoh: M-001"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- NAMA MESIN -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Nama Mesin
+                        </label>
+
+                        <input
+                            type="text"
+                            name="machine_name"
+                            class="form-control"
+                            placeholder="Contoh: Mesin Produksi A"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- DEPARTEMEN -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Departemen
+                        </label>
+
+                        <input
+                            type="text"
+                            name="department"
+                            class="form-control"
+                            placeholder="Contoh: Produksi"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- LOKASI -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Lokasi
+                        </label>
+
+                        <input
+                            type="text"
+                            name="location"
+                            class="form-control"
+                            placeholder="Contoh: Line A"
+                        >
+
+                    </div>
+
+
+                    <!-- DESKRIPSI -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Deskripsi
+                        </label>
+
+                        <textarea
+                            name="description"
+                            class="form-control"
+                            rows="4"
+                            placeholder="Informasi tambahan tentang mesin..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- BUTTON -->
+
+                    <div class="d-flex gap-2">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            Simpan Mesin
+                        </button>
+
+                        <a
+                            href="{{ url_for('machines') }}"
+                            class="btn btn-secondary"
+                        >
+                            Batal
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

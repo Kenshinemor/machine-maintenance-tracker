@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}
+Buat Laporan Kerusakan - Machine Maintenance Tracker
+{% endblock %}
+
+{% block page_title %}
+Buat Laporan Kerusakan
+{% endblock %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="mb-4">
+                    Buat Laporan Kerusakan
+                </h4>
+
+                <form
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+                    <!-- MESIN -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Mesin
+                        </label>
+
+                        <select
+                            name="machine_id"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="">
+                                -- Pilih Mesin --
+                            </option>
+
+                            {% for machine in machines %}
+
+                            <option value="{{ machine.id }}">
+
+                                {{ machine.machine_code }}
+                                -
+                                {{ machine.machine_name }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- JENIS KERUSAKAN -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Jenis Kerusakan
+                        </label>
+
+                        <input
+                            type="text"
+                            name="damage_type"
+                            class="form-control"
+                            placeholder="Contoh: Motor, Bearing, Conveyor, Sensor"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- TINGKAT KERUSAKAN -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Tingkat Kerusakan
+                        </label>
+
+                        <select
+                            name="severity"
+                            class="form-select"
+                            required
+                        >
+
+                            <option value="">
+                                -- Pilih Tingkat --
+                            </option>
+
+                            <option value="Ringan">
+                                Ringan
+                            </option>
+
+                            <option value="Sedang">
+                                Sedang
+                            </option>
+
+                            <option value="Berat">
+                                Berat
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- DESKRIPSI -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Deskripsi Kerusakan
+                        </label>
+
+                        <textarea
+                            name="description"
+                            class="form-control"
+                            rows="5"
+                            placeholder="Jelaskan kondisi atau kerusakan mesin..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- FOTO -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            📷 Foto Kerusakan
+                        </label>
+
+                        <input
+                            type="file"
+                            name="photo"
+                            class="form-control"
+                            accept=".jpg,.jpeg,.png"
+                        >
+
+                        <small class="text-muted">
+                            Format: JPG, JPEG, PNG
+                        </small>
+
+                    </div>
+
+
+                    <!-- VIDEO -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            🎥 Video Kerusakan
+                        </label>
+
+                        <input
+                            type="file"
+                            name="video"
+                            class="form-control"
+                            accept=".mp4,.mov,.avi"
+                        >
+
+                        <small class="text-muted">
+                            Format: MP4, MOV, AVI
+                        </small>
+
+                    </div>
+
+
+                    <!-- BUTTON -->
+
+                    <div class="d-flex gap-2">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            Kirim Laporan
+                        </button>
+
+                        <a
+                            href="{{ url_for('damage_reports') }}"
+                            class="btn btn-secondary"
+                        >
+                            Batal
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

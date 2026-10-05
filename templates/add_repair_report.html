@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}
+Laporan Hasil Perbaikan
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+
+        <h3 class="fw-bold">
+            📝 Laporan Hasil Perbaikan
+        </h3>
+
+        <p class="text-muted">
+            {{ report.machine_code }} -
+            {{ report.machine_name }}
+        </p>
+
+    </div>
+
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <!-- =========================== -->
+                <!-- DESKRIPSI -->
+                <!-- =========================== -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Deskripsi Perbaikan
+                    </label>
+
+                    <textarea
+                        name="repair_description"
+                        class="form-control"
+                        rows="4"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- =========================== -->
+                <!-- TINDAKAN -->
+                <!-- =========================== -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Tindakan Perbaikan
+                    </label>
+
+                    <textarea
+                        name="repair_action"
+                        class="form-control"
+                        rows="5"
+                        required
+                    ></textarea>
+
+                    <small class="text-muted">
+                        Jelaskan apa yang dilakukan
+                        untuk memperbaiki mesin.
+                    </small>
+
+                </div>
+
+
+                <!-- =========================== -->
+                <!-- HASIL -->
+                <!-- =========================== -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Hasil Perbaikan
+                    </label>
+
+                    <textarea
+                        name="result"
+                        class="form-control"
+                        rows="4"
+                        required
+                    ></textarea>
+
+                    <small class="text-muted">
+                        Jelaskan kondisi mesin setelah diperbaiki.
+                    </small>
+
+                </div>
+
+
+                <!-- =========================== -->
+                <!-- FOTO -->
+                <!-- =========================== -->
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Foto Setelah Perbaikan
+                    </label>
+
+                    <input
+                        type="file"
+                        name="photo"
+                        class="form-control"
+                        accept=".jpg,.jpeg,.png"
+                        required
+                    >
+
+                    <small class="text-muted">
+                        JPG, JPEG, PNG
+                    </small>
+
+                </div>
+
+
+                <!-- =========================== -->
+                <!-- VIDEO -->
+                <!-- =========================== -->
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+                        Video Setelah Perbaikan
+                    </label>
+
+                    <input
+                        type="file"
+                        name="video"
+                        class="form-control"
+                        accept=".mp4,.mov,.avi"
+                        required
+                    >
+
+                    <small class="text-muted">
+                        MP4, MOV, AVI. Maksimal total upload 55 MB.
+                    </small>
+
+                </div>
+
+
+                <div class="d-flex gap-2">
+
+                    <a
+                        href="{{ url_for(
+                            'technician_task_detail',
+                            report_id=report.id
+                        ) }}"
+                        class="btn btn-secondary"
+                    >
+                        Batal
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-success"
+                    >
+                        📤 Kirim Laporan
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

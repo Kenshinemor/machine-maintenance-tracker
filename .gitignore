@@ -1,0 +1,23 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Flask
+instance/
+
+# Upload files
+uploads/
+
+# VS Code
+.vscode/
+
+# Secrets
+token.json
+credentials.json

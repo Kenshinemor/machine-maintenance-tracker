@@ -1,0 +1,688 @@
+{% extends "base.html" %}
+
+{% block title %}
+Detail Mesin - Machine Maintenance Tracker
+{% endblock %}
+
+{% block page_title %}
+Detail Mesin
+{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+            <h2 class="mb-0 fw-bold">
+                {{ machine.machine_code }}
+            </h2>
+
+
+        {% if machine.status == "Normal" %}
+            <span class="badge rounded-pill bg-success-subtle text-success">
+                ● Normal
+            </span>
+        {% elif machine.status == "Rusak" %}
+            <span class="badge rounded-pill bg-danger-subtle text-danger">
+                ● Rusak
+            </span>
+        {% elif machine.status == "Maintenance" %}
+            <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">
+                🔧 Perbaikan
+            </span>
+        {% endif %}
+    </div>
+
+    <p class="text-muted mb-0">
+        Informasi mesin dan riwayat Perbaikan
+    </p>
+</div>
+
+<a href="{{ url_for('machines') }}"
+   class="btn btn-outline-secondary px-3">
+    ← Kembali
+</a>
+
+
+</div>
+
+<!-- ========================= -->
+
+<!-- INFORMASI MESIN -->
+
+<!-- ========================= -->
+
+<div class="card machine-card mb-4">
+
+
+<div class="card-body p-4">
+
+    <div class="d-flex align-items-center mb-4">
+
+        <div class="machine-icon">
+            ⚙️
+        </div>
+
+        <div class="ms-3">
+            <h5 class="fw-bold mb-1">
+                Informasi Mesin
+            </h5>
+
+            <small class="text-muted">
+                Data utama mesin yang terdaftar dalam sistem
+            </small>
+        </div>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- KODE -->
+        <div class="col-md-4">
+
+            <div class="machine-info-box">
+
+                <small class="text-muted">
+                    Kode Mesin
+                </small>
+
+                <div class="fw-bold fs-5 mt-1">
+                    {{ machine.machine_code }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAMA -->
+        <div class="col-md-4">
+
+            <div class="machine-info-box">
+
+                <small class="text-muted">
+                    Nama Mesin
+                </small>
+
+                <div class="fw-bold mt-1">
+                    {{ machine.machine_name }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATUS -->
+        <div class="col-md-4">
+
+            <div class="machine-info-box">
+
+                <small class="text-muted">
+                    Status Mesin
+                </small>
+
+                <div class="mt-2">
+
+                    {% if machine.status == "Normal" %}
+
+                        <span class="status-pill status-normal">
+                            ✓ Normal
+                        </span>
+
+                    {% elif machine.status == "Rusak" %}
+
+                        <span class="status-pill status-damaged">
+                            ⚠ Rusak
+                        </span>
+
+                    {% elif machine.status == "Maintenance" %}
+
+                        <span class="status-pill status-maintenance">
+                            🔧 Perbaikan
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-pill status-other">
+                            {{ machine.status }}
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DEPARTEMEN -->
+        <div class="col-md-4">
+
+            <div class="machine-info-box">
+
+                <small class="text-muted">
+                    Departemen
+                </small>
+
+                <div class="fw-semibold mt-1">
+                    {{ machine.department or "-" }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOKASI -->
+        <div class="col-md-4">
+
+            <div class="machine-info-box">
+
+                <small class="text-muted">
+                    Lokasi
+                </small>
+
+                <div class="fw-semibold mt-1">
+                    {{ machine.location or "-" }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DESKRIPSI -->
+        <div class="col-12">
+
+            <div class="machine-description">
+
+                <div class="d-flex align-items-center mb-2">
+
+                    <span class="description-icon">
+                        📝
+                    </span>
+
+                    <div class="ms-2">
+
+                        <small class="text-muted">
+                            Deskripsi Mesin
+                        </small>
+
+                        <div class="fw-semibold">
+                            Informasi mengenai mesin
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="mb-0 text-secondary">
+                    {{ machine.description or "Belum ada deskripsi mesin." }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- ========================= -->
+
+<!-- SEDANG DIPERBAIKI -->
+
+<!-- ========================= -->
+
+{% if machine.status == "Maintenance" and current_repair %}
+
+<div class="card repair-current-card mb-4">
+
+
+<div class="card-body p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div class="d-flex align-items-center">
+
+            <div class="repair-icon">
+                🔧
+            </div>
+
+            <div class="ms-3">
+
+                <h5 class="fw-bold mb-1">
+                    Sedang Dalam Perbaikan
+                </h5>
+
+                <small class="text-muted">
+                    Informasi kerusakan dan proses perbaikan saat ini
+                </small>
+
+            </div>
+
+        </div>
+
+        <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis px-3 py-2">
+            Perbaikan Sedang Berlangsung
+        </span>
+
+    </div>
+
+
+    <div class="row g-3">
+
+        <!-- KERUSAKAN -->
+        <div class="col-md-4">
+
+            <div class="repair-info-box">
+
+                <small class="text-muted">
+                    Jenis Kerusakan
+                </small>
+
+                <div class="fw-bold mt-1">
+                    {{ current_repair.damage_type }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SEVERITY -->
+        <div class="col-md-4">
+
+            <div class="repair-info-box">
+
+                <small class="text-muted">
+                    Tingkat Kerusakan
+                </small>
+
+                <div class="mt-2">
+
+                    {% if current_repair.severity == "Berat" %}
+
+                        <span class="badge rounded-pill bg-danger px-3">
+                            Berat
+                        </span>
+
+                    {% elif current_repair.severity == "Sedang" %}
+
+                        <span class="badge rounded-pill bg-warning text-dark px-3">
+                            Sedang
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge rounded-pill bg-success px-3">
+                            Ringan
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TEKNISI -->
+        <div class="col-md-4">
+
+            <div class="repair-info-box">
+
+                <small class="text-muted">
+                    Teknisi
+                </small>
+
+                <div class="fw-bold mt-1">
+                    {{ current_repair.technician_name or "-" }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DESKRIPSI KERUSAKAN -->
+        <div class="col-12">
+
+            <div class="repair-description-box">
+
+                <small class="text-muted d-block mb-2">
+                    Deskripsi Kerusakan
+                </small>
+
+                <div>
+                    {{ current_repair.damage_description }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {% if current_repair.repair_description %}
+
+        <div class="col-md-6">
+
+            <div class="repair-description-box h-100">
+
+                <small class="text-muted d-block mb-2">
+                    Deskripsi Perbaikan
+                </small>
+
+                <div>
+                    {{ current_repair.repair_description }}
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        {% if current_repair.repair_action %}
+
+        <div class="col-md-6">
+
+            <div class="repair-description-box h-100">
+
+                <small class="text-muted d-block mb-2">
+                    Tindakan Perbaikan
+                </small>
+
+                <div>
+                    {{ current_repair.repair_action }}
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        {% if current_repair.repair_status %}
+
+        <div class="col-12">
+
+            <div class="d-flex align-items-center gap-2 mt-2">
+
+                <small class="text-muted">
+                    Status Laporan Perbaikan:
+                </small>
+
+                {% if current_repair.repair_status == "Menunggu Verifikasi" %}
+
+                    <span class="badge rounded-pill bg-warning text-dark">
+                        Menunggu Verifikasi
+                    </span>
+
+                {% elif current_repair.repair_status == "Disetujui" %}
+
+                    <span class="badge rounded-pill bg-success">
+                        ✓ Disetujui
+                    </span>
+
+                {% elif current_repair.repair_status == "Ditolak" %}
+
+                    <span class="badge rounded-pill bg-danger">
+                        ✕ Ditolak
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+</div>
+
+{% endif %}
+
+<!-- ========================= -->
+
+<!-- RIWAYAT -->
+
+<!-- ========================= -->
+
+<div class="card machine-card">
+
+
+<div class="card-body p-0">
+
+    <div class="history-header">
+
+        <div class="d-flex align-items-center">
+
+            <div class="history-icon">
+                📋
+            </div>
+
+            <div class="ms-3">
+
+                <h5 class="fw-bold mb-1">
+                    Riwayat Perbaikan
+                </h5>
+
+                <small class="text-muted">
+                    Riwayat kerusakan dan Perbaikan mesin
+                </small>
+
+            </div>
+
+        </div>
+
+        <span class="badge rounded-pill bg-secondary-subtle text-secondary px-3 py-2">
+            {{ repair_history|length }} Riwayat
+        </span>
+
+    </div>
+
+
+    {% if repair_history %}
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th class="ps-4">
+                        No
+                    </th>
+
+                    <th>
+                        Tanggal
+                    </th>
+
+                    <th>
+                        Kerusakan
+                    </th>
+
+                    <th>
+                        Teknisi
+                    </th>
+
+                    <th>
+                        Perbaikan
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for history in repair_history %}
+
+                <tr>
+
+                    <td class="ps-4 fw-semibold">
+                        {{ loop.index }}
+                    </td>
+
+
+                    <td>
+
+                        {% if history.reported_at %}
+
+                            <div class="fw-semibold">
+                                {{ history.reported_at.strftime("%d-%m-%Y") }}
+                            </div>
+
+                            <small class="text-muted">
+                                {{ history.reported_at.strftime("%H:%M") }}
+                            </small>
+
+                        {% else %}
+
+                            -
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="fw-semibold">
+                            {{ history.damage_type }}
+                        </div>
+
+                        <small class="text-muted">
+                            {{ history.severity }}
+                        </small>
+
+                    </td>
+
+
+                    <td>
+                        {{ history.technician_name or "-" }}
+                    </td>
+
+
+                    <td>
+
+                        {% if history.repair_action %}
+
+                            {{ history.repair_action }}
+
+                        {% elif history.repair_description %}
+
+                            {{ history.repair_description }}
+
+                        {% else %}
+
+                            <span class="text-muted">
+                                Belum ada laporan perbaikan
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if history.damage_status == "Selesai" %}
+
+                            <span class="status-pill status-normal">
+                                ✓ Selesai
+                            </span>
+
+                        {% elif history.damage_status == "Dalam Perbaikan" %}
+
+                            <span class="status-pill status-maintenance">
+                                🔧 Dalam Perbaikan
+                            </span>
+
+                        {% elif history.damage_status == "Menunggu Approval Penyelesaian" %}
+
+                            <span class="status-pill status-approval">
+                                Menunggu Persetujuan
+                            </span>
+
+                        {% elif history.damage_status == "Ditolak" %}
+
+                            <span class="status-pill status-damaged">
+                                ✕ Ditolak
+                            </span>
+
+                        {% elif history.damage_status == "Disetujui" %}
+
+                            <span class="status-pill status-approved">
+                                Disetujui
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ history.damage_status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-history">
+
+        <div class="empty-history-icon">
+            📋
+        </div>
+
+        <h6 class="fw-bold mt-3">
+            Belum Ada Riwayat
+        </h6>
+
+        <p class="text-muted mb-0">
+            Mesin ini belum memiliki riwayat kerusakan atau perbaikan.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,816 @@
+{% extends "base.html" %}
+
+{% block title %}
+Detail Laporan Hasil Perbaikan
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- ================================================= -->
+    <!-- HEADER -->
+    <!-- ================================================= -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">
+                🔧 Detail Laporan Hasil Perbaikan
+            </h3>
+
+            <p class="text-muted mb-0">
+                Informasi lengkap hasil perbaikan mesin.
+            </p>
+        </div>
+
+        <a
+            href="{{ url_for('repair_reports') }}"
+            class="btn btn-secondary"
+        >
+            ← Kembali
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- STATUS -->
+    <!-- ================================================= -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <small class="text-muted">
+                        Status Laporan Perbaikan
+                    </small>
+
+                    <div class="mt-1">
+
+                        {% if report.status == "Menunggu Approval Penyelesaian" %}
+
+                            <span class="badge bg-warning text-dark">
+                                ⏳ Menunggu Approval Penyelesaian
+                            </span>
+
+                        {% elif report.status == "Disetujui" %}
+
+                            <span class="badge bg-success">
+                                ✓ Disetujui
+                            </span>
+
+                        {% elif report.status == "Ditolak" %}
+
+                            <span class="badge bg-danger">
+                                ✕ Ditolak
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ report.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="text-end">
+
+                    <small class="text-muted">
+                        ID Laporan Perbaikan
+                    </small>
+
+                    <div class="fw-bold fs-5">
+                        #{{ report.id }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- INFORMASI MESIN -->
+    <!-- ================================================= -->
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header fw-bold">
+                    🏭 Informasi Mesin
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row g-3">
+
+                        <div class="col-6">
+
+                            <small class="text-muted">
+                                Kode Mesin
+                            </small>
+
+                            <div class="fw-bold">
+                                {{ report.machine_code }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-6">
+
+                            <small class="text-muted">
+                                Nama Mesin
+                            </small>
+
+                            <div class="fw-bold">
+                                {{ report.machine_name }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-6">
+
+                            <small class="text-muted">
+                                Departemen
+                            </small>
+
+                            <div>
+                                {{ report.department }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-6">
+
+                            <small class="text-muted">
+                                Lokasi
+                            </small>
+
+                            <div>
+                                {{ report.location or "-" }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- TEKNISI -->
+        <!-- ================================================= -->
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header fw-bold">
+                    🔧 Teknisi
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            Nama Teknisi
+                        </small>
+
+                        <div class="fw-bold">
+                            {{ report.technician_name or "-" }}
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <small class="text-muted">
+                            Username
+                        </small>
+
+                        <div>
+                            {{ report.technician_username or "-" }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- INFORMASI KERUSAKAN -->
+        <!-- ================================================= -->
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header fw-bold">
+                    ⚠️ Informasi Kerusakan Awal
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            Jenis Kerusakan
+                        </small>
+
+                        <div class="fw-bold">
+                            {{ report.damage_type }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            Tingkat Kerusakan
+                        </small>
+
+                        <div>
+
+                            {% if report.severity == "Ringan" %}
+
+                                <span class="badge bg-success">
+                                    🟢 Ringan
+                                </span>
+
+                            {% elif report.severity == "Sedang" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    🟡 Sedang
+                                </span>
+
+                            {% elif report.severity == "Berat" %}
+
+                                <span class="badge bg-danger">
+                                    🔴 Berat
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <small class="text-muted">
+                            Deskripsi Kerusakan
+                        </small>
+
+                        <div class="border rounded p-2 bg-light mt-1">
+                            {{ report.damage_description }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- STATUS MESIN -->
+        <!-- ================================================= -->
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header fw-bold">
+                    📋 Status Proses
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            Status Laporan Kerusakan
+                        </small>
+
+                        <div class="mt-1">
+
+                            {% if report.damage_status == "Dalam Perbaikan" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    🔧 Dalam Perbaikan
+                                </span>
+
+                            {% elif report.damage_status == "Menunggu Approval Penyelesaian" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    ⏳ Menunggu Approval Penyelesaian
+                                </span>
+
+                            {% elif report.damage_status == "Selesai" %}
+
+                                <span class="badge bg-success">
+                                    ✓ Selesai
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-secondary">
+                                    {{ report.damage_status }}
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    {% if report.verified_by %}
+
+                    <hr>
+
+                    <div class="mb-3">
+
+                        <small class="text-muted">
+                            Diverifikasi Oleh
+                        </small>
+
+                        <div class="fw-bold">
+                            {{ report.verifier_name or "-" }}
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <small class="text-muted">
+                            Waktu Verifikasi
+                        </small>
+
+                        <div>
+
+                            {{
+                                report.verified_at.strftime(
+                                    '%d-%m-%Y %H:%M'
+                                )
+                                if report.verified_at
+                                else "-"
+                            }}
+
+                        </div>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- HASIL PERBAIKAN -->
+    <!-- ================================================= -->
+
+    <div class="card shadow-sm mt-4">
+
+        <div class="card-header fw-bold">
+            🛠️ Hasil Perbaikan
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <!-- DESKRIPSI -->
+
+                <div class="col-md-6">
+
+                    <div class="border rounded p-3 h-100">
+
+                        <small class="text-muted">
+                            Deskripsi Perbaikan
+                        </small>
+
+                        <div class="mt-2">
+                            {{ report.repair_description }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TINDAKAN -->
+
+                <div class="col-md-6">
+
+                    <div class="border rounded p-3 h-100">
+
+                        <small class="text-muted">
+                            Tindakan Perbaikan
+                        </small>
+
+                        <div class="mt-2">
+                            {{ report.repair_action }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HASIL -->
+
+                <div class="col-12">
+
+                    <div class="border rounded p-3">
+
+                        <small class="text-muted">
+                            Hasil Perbaikan
+                        </small>
+
+                        <div class="mt-2">
+                            {{ report.result }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- DOKUMENTASI PERBAIKAN -->
+    <!-- ================================================= -->
+
+    {% if report.photo_path or report.video_path %}
+
+    <div class="card shadow-sm mt-4">
+
+        <div class="card-header fw-bold">
+            📷 Dokumentasi Hasil Perbaikan
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <!-- FOTO -->
+
+                {% if report.photo_path %}
+
+                <div class="col-md-6">
+
+                    <div class="border rounded p-3 h-100">
+
+                        <small class="text-muted d-block mb-2">
+                            Foto Setelah Perbaikan
+                        </small>
+
+                        <img
+                            src="{{ url_for(
+                                'repair_file',
+                                filename=report.photo_path.split('/')[-1]
+                            ) }}"
+                            class="img-fluid rounded"
+                            style="
+                                max-height: 350px;
+                                width: 100%;
+                                object-fit: contain;
+                            "
+                            alt="Foto Hasil Perbaikan"
+                        >
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- VIDEO -->
+
+                {% if report.video_path %}
+
+                <div class="col-md-6">
+
+                    <div class="border rounded p-3 h-100">
+
+                        <small class="text-muted d-block mb-2">
+                            Video Setelah Perbaikan
+                        </small>
+
+                        <video
+                            controls
+                            class="w-100 rounded"
+                            style="max-height: 350px;"
+                        >
+
+                            <source
+                                src="{{ url_for(
+                                    'repair_file',
+                                    filename=report.video_path.split('/')[-1]
+                                ) }}"
+                            >
+
+                            Browser Anda tidak mendukung
+                            pemutar video.
+
+                        </video>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- CATATAN PENOLAKAN -->
+    <!-- ================================================= -->
+
+    {% if report.status == "Ditolak" and report.rejection_note %}
+
+    <div class="card shadow-sm mt-4 border-danger">
+
+        <div class="card-header bg-danger text-white fw-bold">
+            ✕ Laporan Ditolak
+        </div>
+
+        <div class="card-body">
+
+            <small class="text-muted">
+                Alasan Penolakan
+            </small>
+
+            <div class="border rounded p-3 bg-light mt-2">
+                {{ report.rejection_note }}
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- VERIFIKASI KEPALA TEKNISI -->
+    <!-- ================================================= -->
+
+    {% if session["role"] in ["Kepala Teknisi", "Admin"] %}
+
+        {% if report.status == "Menunggu Approval Penyelesaian"
+              and report.damage_status == "Menunggu Approval Penyelesaian" %}
+
+        <div class="card shadow-sm mt-4 border-warning">
+
+            <div class="card-header bg-warning text-dark fw-bold">
+                ✓ Verifikasi Hasil Perbaikan
+            </div>
+
+            <div class="card-body">
+
+                <p class="text-muted mb-3">
+                    Periksa hasil perbaikan dan dokumentasi
+                    sebelum memberikan persetujuan.
+                </p>
+
+
+                <div class="d-flex gap-2">
+
+                    <!-- APPROVE -->
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'approve_repair_report',
+                            repair_id=report.id
+                        ) }}"
+                    >
+
+                        <button
+                            type="submit"
+                            class="btn btn-success"
+                        >
+                            ✓ Setujui Perbaikan
+                        </button>
+
+                    </form>
+
+
+                    <!-- REJECT -->
+
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#rejectRepairModal"
+                    >
+                        ✕ Tolak Perbaikan
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- MODAL PENOLAKAN -->
+    <!-- ================================================= -->
+
+    {% if session["role"] in ["Kepala Teknisi", "Admin"] %}
+
+    <div
+        class="modal fade"
+        id="rejectRepairModal"
+        tabindex="-1"
+        aria-hidden="true"
+    >
+
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        ✕ Tolak Laporan Perbaikan
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                    ></button>
+
+                </div>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for(
+                        'reject_repair_report',
+                        repair_id=report.id
+                    ) }}"
+                >
+
+                    <div class="modal-body">
+
+                        <label class="form-label fw-semibold">
+                            Alasan Penolakan
+                        </label>
+
+                        <textarea
+                            name="rejection_note"
+                            class="form-control"
+                            rows="4"
+                            placeholder="Tuliskan alasan penolakan..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <div class="modal-footer">
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal"
+                        >
+                            Batal
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger"
+                        >
+                            Tolak Laporan
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================================================= -->
+    <!-- SELESAI -->
+    <!-- ================================================= -->
+
+    {% if report.status == "Disetujui"
+          and report.damage_status == "Selesai" %}
+
+    <div class="card shadow-sm mt-4 border-success">
+
+        <div class="card-body">
+
+            <div class="d-flex align-items-center">
+
+                <div class="me-3">
+
+                    <span
+                        class="d-inline-flex align-items-center justify-content-center
+                            bg-success text-white rounded-circle"
+                        style="width: 45px; height: 45px;"
+                    >
+                        ✓
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <h5 class="mb-1">
+                        Perbaikan Telah Disetujui
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Laporan hasil perbaikan telah disetujui
+                        oleh Kepala Teknisi dan mesin dinyatakan normal.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- SPACING -->
+
+    <div class="mb-5"></div>
+
+</div>
+
+{% endblock %}

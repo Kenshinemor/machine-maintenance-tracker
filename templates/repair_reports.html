@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}
+Verifikasi Perbaikan
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+
+        <h3 class="fw-bold">
+            ✅ Verifikasi Hasil Perbaikan
+        </h3>
+
+        <p class="text-muted">
+            Periksa hasil pekerjaan teknisi sebelum laporan
+            dinyatakan selesai.
+        </p>
+
+    </div>
+
+
+    {% if reports %}
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th>No</th>
+
+                    <th>Mesin</th>
+
+                    <th>Kerusakan</th>
+
+                    <th>Teknisi</th>
+
+                    <th>Status</th>
+
+                    <th>Tanggal</th>
+
+                    <th>Aksi</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for report in reports %}
+
+                <tr>
+
+                    <td>
+                        {{ loop.index }}
+                    </td>
+
+
+                    <td>
+
+                        <strong>
+                            {{ report.machine_code }}
+                        </strong>
+
+                        <br>
+
+                        <small>
+                            {{ report.machine_name }}
+                        </small>
+
+                    </td>
+
+
+                    <td>
+
+                    {{ report.damage_type }}
+
+                    <br>
+
+                    {% if report.severity == "Ringan" %}
+
+                        <span class="badge bg-success">
+                            {{ report.severity }}
+                        </span>
+
+                    {% elif report.severity == "Sedang" %}
+
+                        <span class="badge bg-warning text-dark">
+                            {{ report.severity }}
+                        </span>
+
+                    {% elif report.severity == "Berat" %}
+
+                        <span class="badge bg-danger">
+                            {{ report.severity }}
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-secondary">
+                            {{ report.severity }}
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+
+                    <td>
+                        {{ report.technician_name }}
+                    </td>
+
+
+                    <td>
+
+                        {% if report.status == "Menunggu Approval Penyelesaian" %}
+
+                            <span class="badge bg-warning text-dark">
+                                Menunggu Approval Penyelesaian
+                            </span>
+
+                        {% elif report.status == "Disetujui" %}
+
+                            <span class="badge bg-success">
+                                Disetujui
+                            </span>
+
+                        {% elif report.status == "Ditolak" %}
+
+                            <span class="badge bg-danger">
+                                Ditolak
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+                        {{ report.created_at }}
+                    </td>
+
+
+                    <td>
+
+                        <a
+                            href="{{ url_for(
+                                'repair_report_detail',
+                                repair_id=report.id
+                            ) }}"
+                            class="btn btn-sm btn-primary"
+                        >
+                            Lihat
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+
+        Belum ada laporan hasil perbaikan dari teknisi.
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

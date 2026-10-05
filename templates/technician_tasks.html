@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}
+Tugas Perbaikan
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">
+                🔧 Tugas Perbaikan
+            </h3>
+
+            <p class="text-muted mb-0">
+                Daftar mesin yang ditugaskan kepada Anda.
+            </p>
+        </div>
+
+        <span class="badge bg-primary fs-6">
+            {{ tasks|length }} Tugas
+        </span>
+
+    </div>
+
+
+    {% if tasks %}
+
+        <div class="row">
+
+            {% for task in tasks %}
+
+                <div class="col-md-6 col-xl-4 mb-4">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body">
+
+                            <div class="d-flex justify-content-between mb-3">
+
+                                <span class="badge bg-primary">
+                                    {{ task.machine_code }}
+                                </span>
+
+                                <span class="badge bg-warning text-dark">
+                                    {{ task.severity }}
+                                </span>
+
+                            </div>
+
+
+                            <h5 class="fw-bold">
+                                {{ task.machine_name }}
+                            </h5>
+
+
+                            <p class="text-muted mb-2">
+
+                                {{ task.department }}
+
+                                {% if task.location %}
+                                    • {{ task.location }}
+                                {% endif %}
+
+                            </p>
+
+
+                            <hr>
+
+
+                            <strong>
+                                Jenis Kerusakan
+                            </strong>
+
+                            <p>
+                                {{ task.damage_type }}
+                            </p>
+
+
+                            <strong>
+                                Deskripsi
+                            </strong>
+
+                            <p>
+                                {{ task.description[:150] }}
+
+                                {% if task.description|length > 150 %}
+                                    ...
+                                {% endif %}
+                            </p>
+
+
+                            <div class="mb-3">
+
+                                <strong>
+                                    Status
+                                </strong>
+
+                                <br>
+
+                                <span class="badge bg-warning text-dark">
+                                    {{ task.status }}
+                                </span>
+
+                            </div>
+
+
+                            <a
+                                href="{{ url_for(
+                                    'technician_task_detail',
+                                    report_id=task.id
+                                ) }}"
+                                class="btn btn-primary w-100"
+                            >
+                                <i class="bi bi-tools"></i>
+                                Lihat Detail Tugas
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+    {% else %}
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center py-5">
+
+                <div style="font-size: 50px;">
+                    🔧
+                </div>
+
+                <h5 class="mt-3">
+                    Tidak Ada Tugas Perbaikan
+                </h5>
+
+                <p class="text-muted mb-0">
+                    Saat ini belum ada laporan kerusakan
+                    yang ditugaskan kepada Anda.
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
